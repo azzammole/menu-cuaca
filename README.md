@@ -1,12 +1,12 @@
 # Kedai Kopi Senja — Menu Sesuai Cuaca
 
-Aplikasi web satu file (`index.html`) yang menampilkan **3 rekomendasi menu** Kedai Kopi Senja berdasarkan cuaca saat ini, ditambah daftar menu lengkap dengan filter kategori.
+Aplikasi web satu file (`public/index.html`) yang menampilkan **3 rekomendasi menu** Kedai Kopi Senja berdasarkan cuaca saat ini, ditambah daftar menu lengkap dengan filter kategori.
 
-> ⚠️ Semua menu dan harga adalah **data dummy**. Ganti dengan menu asli di bagian `DATA MENU` dalam `index.html`.
+> ⚠️ Semua menu dan harga adalah **data dummy**. Ganti dengan menu asli di bagian `DATA MENU` dalam `public/index.html`.
 
 ## Cara membuka
 
-Cukup dobel-klik `index.html`, atau buka lewat browser. Tidak perlu instalasi apa pun.
+Cukup dobel-klik `public/index.html`, atau buka lewat browser. Tidak perlu instalasi apa pun.
 
 ## Cara kerja
 
@@ -16,7 +16,7 @@ Cukup dobel-klik `index.html`, atau buka lewat browser. Tidak perlu instalasi ap
 4. Setiap menu punya `skor` 0–3 untuk tiap kondisi. Menu diurutkan dari skor tertinggi (seri → yang lebih murah dulu), lalu diambil **1 Kopi + 1 Non-Kopi + 1 Camilan**. Kalau kategorinya kurang dari 3, sisanya diisi dari skor tertinggi berikutnya.
 5. Kalau deteksi otomatis gagal, pengunjung bisa memilih cuaca sendiri, atau menekan "Deteksi otomatis lagi".
 
-## Menyesuaikan (semua di `index.html`)
+## Menyesuaikan (semua di `public/index.html`)
 
 | Yang diubah | Cari |
 |---|---|
@@ -30,12 +30,24 @@ Saat menambah menu, isi skor untuk **ketujuh** kondisi (`panas, cerah, berawan, 
 
 ## Test
 
-Logika cuaca dan rekomendasi (bagian antara `@logika-mulai` dan `@logika-selesai` di `index.html`) dites dengan Node.js 20+:
+Logika cuaca dan rekomendasi (bagian antara `@logika-mulai` dan `@logika-selesai` di `public/index.html`) dites dengan Node.js 20+:
 
 ```bash
 npm test
 ```
 
-## Status
+## Deploy ke Cloudflare Workers
 
-Belum di-deploy. Karena hanya satu file statis, nantinya bisa di-host di layanan hosting statis apa pun.
+`wrangler.jsonc` menyajikan isi folder `public/` sebagai situs statis (Workers Static Assets). Hanya folder `public/` yang di-upload; `tests/`, `README.md`, dll. tidak ikut.
+
+Dengan Workers Builds (terhubung ke GitHub), pengaturan build:
+
+- **Build command:** kosongkan (tidak ada proses build)
+- **Deploy command:** `npx wrangler deploy`
+- **Branch:** branch yang berisi `wrangler.jsonc` dan `public/`
+
+Atau dari komputer sendiri:
+
+```bash
+npx wrangler deploy
+```

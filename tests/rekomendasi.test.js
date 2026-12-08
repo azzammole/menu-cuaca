@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const mulai = html.indexOf("/* @logika-mulai");
 const selesai = html.indexOf("/* @logika-selesai */");
 assert.ok(mulai > 0 && selesai > mulai, "penanda @logika-mulai / @logika-selesai tidak ditemukan di index.html");
