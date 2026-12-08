@@ -1,0 +1,11 @@
+{
+  "name": "menu-cuaca",
+  "version": "1.0.0",
+  "description": "Menu Kedai Kopi Senja dengan 3 rekomendasi berdasarkan cuaca",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js"
+  }
+}
