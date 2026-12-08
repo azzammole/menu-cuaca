@@ -29,11 +29,95 @@
   body[data-cuaca="berkabut"] { --hero-1: #b4bdc2; --hero-2: #8a959c; --hero-3: #5d6870; }
   body[data-cuaca="dingin"]   { --hero-1: #8fbcd9; --hero-2: #5c87ad; --hero-3: #3d5a80; }
 
+  /* ===== Latar halaman per cuaca =====
+     --langit   : warna dasar latar
+     --teks-*   : warna teks yang langsung berada di atas latar (judul, keterangan) */
+  body                        { --langit: linear-gradient(180deg, #fde7cf, #fbf4ec 45%); --teks-latar: var(--ink); --teks-latar-redup: var(--muted); }
+  body[data-cuaca="panas"]    { --langit: linear-gradient(180deg, #ffd59a, #ffe7c2 45%, #fff3e0); }
+  body[data-cuaca="cerah"]    { --langit: linear-gradient(180deg, #bfe0ff, #e3f1ff 45%, #fbf4ec); }
+  body[data-cuaca="berawan"]  { --langit: linear-gradient(180deg, #cfc8d3, #e6e1e6 50%, #efeaea); }
+  body[data-cuaca="hujan"]    { --langit: linear-gradient(180deg, #3a4b62, #4f6380 60%, #56698a); --teks-latar: #f3f6fa; --teks-latar-redup: #e2e8f0; }
+  body[data-cuaca="badai"]    { --langit: linear-gradient(180deg, #161a26, #262c3d 55%, #323a50); --teks-latar: #f3f5f9; --teks-latar-redup: #d9deea; }
+  body[data-cuaca="berkabut"] { --langit: linear-gradient(180deg, #b9c0c4, #d6dadc 50%, #e4e7e8); }
+  body[data-cuaca="dingin"]   { --langit: linear-gradient(180deg, #c4def0, #e3f0f8 50%, #f1f7fb); }
+
+  .langit {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background: var(--langit);
+    pointer-events: none;
+  }
+  .langit::before, .langit::after {
+    content: ""; position: absolute; inset: -20%;
+    opacity: 0; transition: opacity .8s ease;
+  }
+
+  /* Panas & cerah: matahari bersinar */
+  body[data-cuaca="panas"] .langit::before,
+  body[data-cuaca="cerah"] .langit::before {
+    opacity: 1;
+    background: radial-gradient(circle at 82% 22%, rgba(255, 246, 200, .95) 0 5%, rgba(255, 214, 120, .45) 12%, transparent 32%);
+    animation: sinar 6s ease-in-out infinite alternate;
+  }
+  body[data-cuaca="cerah"] .langit::before { opacity: .7; }
+
+  /* Berawan: awan bergerak pelan */
+  body[data-cuaca="berawan"] .langit::before {
+    opacity: .9;
+    background:
+      radial-gradient(ellipse 22% 9% at 20% 25%, rgba(255,255,255,.85), transparent 70%),
+      radial-gradient(ellipse 28% 11% at 65% 18%, rgba(255,255,255,.75), transparent 70%),
+      radial-gradient(ellipse 25% 10% at 45% 55%, rgba(255,255,255,.6), transparent 70%),
+      radial-gradient(ellipse 30% 12% at 85% 70%, rgba(255,255,255,.55), transparent 70%);
+    animation: awan 50s linear infinite alternate;
+  }
+
+  /* Hujan & badai: rintik hujan */
+  body[data-cuaca="hujan"] .langit::after,
+  body[data-cuaca="badai"] .langit::after {
+    opacity: .55;
+    background-image: repeating-linear-gradient(100deg, rgba(220, 232, 255, .55) 0 1px, transparent 1px 18px);
+    background-size: 120px 120px;
+    animation: hujan .45s linear infinite;
+  }
+  body[data-cuaca="badai"] .langit::after { opacity: .75; animation-duration: .3s; }
+
+  /* Badai: kilat sesekali */
+  body[data-cuaca="badai"] .langit::before {
+    background: #e8eeff;
+    animation: kilat 7s steps(1, end) infinite;
+  }
+
+  /* Berkabut: lapisan kabut melayang */
+  body[data-cuaca="berkabut"] .langit::before {
+    opacity: .8;
+    background: repeating-linear-gradient(180deg, transparent 0 60px, rgba(255,255,255,.7) 90px, transparent 140px);
+    filter: blur(18px);
+    animation: kabut 25s ease-in-out infinite alternate;
+  }
+
+  /* Dingin: butiran salju turun */
+  body[data-cuaca="dingin"] .langit::after {
+    opacity: .9;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      radial-gradient(circle, rgba(255,255,255,.7) 0 1.5px, transparent 2.5px);
+    background-size: 90px 90px, 55px 55px;
+    background-position: 0 0, 25px 35px;
+    animation: salju 12s linear infinite;
+  }
+
+  @keyframes sinar { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes awan  { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+  @keyframes hujan { to { background-position: -22px 120px; } }
+  @keyframes kabut { from { transform: translate(-4%, -2%); } to { transform: translate(4%, 2%); } }
+  @keyframes salju { to { background-position: 30px 90px, -20px 145px; } }
+  @keyframes kilat { 0%, 90%, 93%, 100% { opacity: 0; } 91% { opacity: .55; } 94% { opacity: .35; } 95% { opacity: 0; } }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: var(--bg);
+    background: transparent;
     color: var(--ink);
     line-height: 1.5;
   }
@@ -79,8 +163,8 @@
   .btn-auto { margin-top: 8px; }
   button:focus-visible { outline: 3px solid var(--senja-3); outline-offset: 2px; }
 
-  h2 { margin: 36px 0 6px; font-size: 1.35rem; }
-  .section-sub { margin: 0 0 16px; color: var(--muted); }
+  h2 { margin: 36px 0 6px; font-size: 1.35rem; color: var(--teks-latar); }
+  .section-sub { margin: 0 0 16px; color: var(--teks-latar-redup); }
 
   .reco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .reco {
@@ -117,13 +201,17 @@
     display: inline-block; font-size: .72rem; padding: 2px 8px; margin-top: 6px;
     border-radius: 999px; background: #f6e6d8; color: var(--senja-3);
   }
-  .note { margin-top: 40px; font-size: .82rem; color: var(--muted); text-align: center; }
-  .note a { color: var(--senja-3); }
+  .note { margin-top: 40px; font-size: .82rem; color: var(--teks-latar-redup); text-align: center; }
+  .note a { color: inherit; }
 
-  @media (prefers-reduced-motion: reduce) { header { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    header { transition: none; }
+    .langit::before, .langit::after { animation: none !important; transition: none; }
+  }
 </style>
 </head>
 <body data-cuaca="cerah">
+<div class="langit" aria-hidden="true"></div>
 
 <header>
   <h1>☕ Kedai Kopi Senja</h1>
