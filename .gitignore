@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+
+# Catatan sesi Claude (berisi ID akun Cloudflare, jangan di-commit)
+.handoff/
+AGENTS.md
+CLAUDE.md

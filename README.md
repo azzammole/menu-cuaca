@@ -8,6 +8,8 @@ Aplikasi web satu file (`public/index.html`) yang menampilkan **3 rekomendasi me
 
 Cukup dobel-klik `public/index.html`, atau buka lewat browser. Tidak perlu instalasi apa pun.
 
+Font (Young Serif dan Plus Jakarta Sans) dimuat dari Google Fonts; kalau offline, halaman otomatis memakai font sistem.
+
 ## Cara kerja
 
 1. Browser meminta izin lokasi. Jika ditolak, dipakai lokasi default Jakarta (`LOKASI_DEFAULT`).
@@ -24,7 +26,10 @@ Cukup dobel-klik `public/index.html`, atau buka lewat browser. Tidak perlu insta
 | Teks/ikon tiap cuaca | `const CUACA` |
 | Batas suhu dingin/panas (22 °C / 31 °C, angka perkiraan) | `SUHU_DINGIN`, `SUHU_PANAS` |
 | Lokasi default | `LOKASI_DEFAULT` |
-| Warna header per cuaca | `body[data-cuaca=...]` di bagian `<style>` |
+| Warna jendela per cuaca | `body[data-cuaca=...]` di bagian `<style>` |
+| Ilustrasi menu | fungsi `gambarMenu()` |
+| Judul besar per cuaca | `judul` di `const CUACA` |
+| Warna & font utama | blok `TOKEN` di awal `<style>` |
 
 Saat menambah menu, isi skor untuk **ketujuh** kondisi (`panas, cerah, berawan, hujan, badai, berkabut, dingin`) — test akan gagal kalau ada yang terlewat.
 
