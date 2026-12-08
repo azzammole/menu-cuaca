@@ -1,55 +1,41 @@
 # Kedai Kopi Senja — Menu Sesuai Cuaca
 
-Aplikasi web sederhana yang menampilkan **3 rekomendasi menu** Kedai Kopi Senja berdasarkan cuaca saat ini, ditambah daftar menu lengkap.
+Aplikasi web satu file (`index.html`) yang menampilkan **3 rekomendasi menu** Kedai Kopi Senja berdasarkan cuaca saat ini, ditambah daftar menu lengkap dengan filter kategori.
 
-> ⚠️ Semua menu dan harga di aplikasi ini adalah **data dummy**. Ganti dengan menu asli di `js/menu.js`.
+> ⚠️ Semua menu dan harga adalah **data dummy**. Ganti dengan menu asli di bagian `DATA MENU` dalam `index.html`.
+
+## Cara membuka
+
+Cukup dobel-klik `index.html`, atau buka lewat browser. Tidak perlu instalasi apa pun.
 
 ## Cara kerja
 
-1. Aplikasi meminta izin lokasi dari browser. Jika ditolak, dipakai lokasi default (Jakarta — bisa diganti di `js/weather.js`).
-2. Cuaca saat ini (suhu dan kode cuaca WMO) diambil dari [Open-Meteo](https://open-meteo.com/) — gratis dan tanpa API key.
-3. Kode cuaca + suhu diubah menjadi salah satu kondisi: **Panas Terik, Cerah, Berawan, Hujan, Badai Petir, Berkabut, Dingin**.
-4. Setiap menu punya `tag` (mis. `hangat`, `dingin`, `segar`, `rempah`). Tiap kondisi cuaca memberi bobot ke tag tertentu, lalu menu dengan skor tertinggi dipilih: **2 minuman + 1 makanan pendamping**.
-5. Jika skor seri, urutannya diacak dengan seed harian, jadi rekomendasi bisa sedikit berganti tiap hari.
-6. Kalau deteksi otomatis gagal, pengunjung bisa memilih cuaca secara manual.
+1. Browser meminta izin lokasi. Jika ditolak, dipakai lokasi default Jakarta (`LOKASI_DEFAULT`).
+2. Suhu dan kode cuaca diambil dari [Open-Meteo](https://open-meteo.com/) — gratis, tanpa API key.
+3. Kode cuaca + suhu diubah menjadi salah satu kondisi: **Panas terik, Cerah, Berawan/Mendung, Hujan, Badai petir, Berkabut, Dingin/Sejuk**. Warna header ikut berubah.
+4. Setiap menu punya `skor` 0–3 untuk tiap kondisi. Menu diurutkan dari skor tertinggi (seri → yang lebih murah dulu), lalu diambil **1 Kopi + 1 Non-Kopi + 1 Camilan**. Kalau kategorinya kurang dari 3, sisanya diisi dari skor tertinggi berikutnya.
+5. Kalau deteksi otomatis gagal, pengunjung bisa memilih cuaca sendiri, atau menekan "Deteksi otomatis lagi".
 
-## Struktur
+## Menyesuaikan (semua di `index.html`)
 
-```
-index.html            Halaman utama
-css/style.css         Tampilan (warna header berubah mengikuti cuaca)
-js/menu.js            Data menu dummy  ← edit di sini
-js/recommend.js       Logika cuaca → rekomendasi (tanpa DOM, bisa dites)
-js/weather.js         Ambil lokasi & cuaca dari Open-Meteo
-js/app.js             Menghubungkan semuanya ke halaman
-tests/                Unit test (node:test)
-```
+| Yang diubah | Cari |
+|---|---|
+| Menu, harga, skor cuaca | `const MENU` |
+| Teks/ikon tiap cuaca | `const CUACA` |
+| Batas suhu dingin/panas (22 °C / 31 °C, angka perkiraan) | `SUHU_DINGIN`, `SUHU_PANAS` |
+| Lokasi default | `LOKASI_DEFAULT` |
+| Warna header per cuaca | `body[data-cuaca=...]` di bagian `<style>` |
 
-## Menjalankan secara lokal
+Saat menambah menu, isi skor untuk **ketujuh** kondisi (`panas, cerah, berawan, hujan, badai, berkabut, dingin`) — test akan gagal kalau ada yang terlewat.
 
-Karena memakai ES modules, file harus dibuka lewat server lokal (bukan dobel-klik `index.html`):
+## Test
 
-```bash
-python3 -m http.server 8000
-```
-
-Lalu buka http://localhost:8000.
-
-## Menjalankan test
-
-Butuh Node.js 20 atau lebih baru:
+Logika cuaca dan rekomendasi (bagian antara `@logika-mulai` dan `@logika-selesai` di `index.html`) dites dengan Node.js 20+:
 
 ```bash
 npm test
 ```
 
-## Menyesuaikan
-
-- **Menu**: ubah `js/menu.js`. Gunakan tag yang sudah ada agar ikut dihitung (`hangat`, `dingin`, `segar`, `ringan`, `asam`, `manis`, `creamy`, `nyaman`, `kuat`, `rempah`, `klasik`, `favorit`, `dessert`, `menyehatkan`, `berkuah`, `gorengan`, `gurih`).
-- **Bobot cuaca**: ubah `BOBOT_TAG` di `js/recommend.js`.
-- **Batas suhu panas/dingin**: `SUHU_PANAS` (31 °C) dan `SUHU_DINGIN` (20 °C) di `js/recommend.js` — angka perkiraan, sesuaikan dengan lokasi kedai.
-- **Lokasi default**: `LOKASI_DEFAULT` di `js/weather.js`.
-
 ## Status
 
-Belum di-deploy. Aplikasi ini statis (HTML/CSS/JS saja), jadi nantinya bisa di-host di layanan hosting statis apa pun.
+Belum di-deploy. Karena hanya satu file statis, nantinya bisa di-host di layanan hosting statis apa pun.

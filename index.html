@@ -1,54 +1,327 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kedai Kopi Senja — Menu Sesuai Cuaca</title>
-  <meta name="description" content="Rekomendasi menu Kedai Kopi Senja berdasarkan cuaca hari ini.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kedai Kopi Senja — Menu Sesuai Cuaca</title>
+<meta name="description" content="Rekomendasi menu Kedai Kopi Senja berdasarkan cuaca hari ini.">
+<style>
+  :root {
+    --bg: #fbf4ec;
+    --card: #ffffff;
+    --ink: #3a2a22;
+    --muted: #8a7468;
+    --senja-1: #f4a261;
+    --senja-2: #e76f51;
+    --senja-3: #6d3b47;
+    --line: #eadbcd;
+    --radius: 16px;
+    /* warna header, berubah mengikuti cuaca */
+    --hero-1: var(--senja-1);
+    --hero-2: var(--senja-2);
+    --hero-3: var(--senja-3);
+  }
+  body[data-cuaca="panas"]    { --hero-1: #ffb347; --hero-2: #f07b3f; --hero-3: #c2412d; }
+  body[data-cuaca="cerah"]    { --hero-1: #f4a261; --hero-2: #e76f51; --hero-3: #6d3b47; }
+  body[data-cuaca="berawan"]  { --hero-1: #c9b6a8; --hero-2: #9c8494; --hero-3: #5f4b66; }
+  body[data-cuaca="hujan"]    { --hero-1: #7d9bb8; --hero-2: #56708f; --hero-3: #34405a; }
+  body[data-cuaca="badai"]    { --hero-1: #5d6680; --hero-2: #3c4359; --hero-3: #1f2233; }
+  body[data-cuaca="berkabut"] { --hero-1: #b4bdc2; --hero-2: #8a959c; --hero-3: #5d6870; }
+  body[data-cuaca="dingin"]   { --hero-1: #8fbcd9; --hero-2: #5c87ad; --hero-3: #3d5a80; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(160deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3));
+    color: #fff;
+    padding: 48px 20px 72px;
+    text-align: center;
+    transition: background .6s ease;
+  }
+  header h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: .5px; }
+  header p { margin: 6px 0 0; opacity: .9; }
+  main { max-width: 960px; margin: -48px auto 0; padding: 0 16px 48px; }
+
+  .weather-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(58, 42, 34, .08);
+    padding: 20px;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .weather-now { display: flex; align-items: center; gap: 14px; }
+  .weather-icon { font-size: 2.6rem; }
+  .weather-label { font-weight: 600; font-size: 1.1rem; }
+  .weather-sub { color: var(--muted); font-size: .9rem; }
+  .weather-pick { flex: 1 1 320px; }
+
+  .manual { display: flex; flex-wrap: wrap; gap: 8px; }
+  .manual button, .btn {
+    font: inherit;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: .9rem;
+  }
+  .manual button:hover, .btn:hover { border-color: var(--senja-2); }
+  .manual button[aria-pressed="true"] { background: var(--senja-2); color: #fff; border-color: var(--senja-2); }
+  .btn-primary { background: var(--senja-3); color: #fff; border-color: var(--senja-3); }
+  .btn-auto { margin-top: 8px; }
+  button:focus-visible { outline: 3px solid var(--senja-3); outline-offset: 2px; }
+
+  h2 { margin: 36px 0 6px; font-size: 1.35rem; }
+  .section-sub { margin: 0 0 16px; color: var(--muted); }
+
+  .reco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .reco {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border-top: 5px solid var(--hero-2);
+    box-shadow: 0 4px 14px rgba(58, 42, 34, .06);
+    position: relative;
+  }
+  .rank {
+    position: absolute; top: 14px; right: 16px;
+    font-size: .8rem; color: var(--muted); font-weight: 600;
+  }
+  .reco .emoji { font-size: 2.4rem; }
+  .reco h3 { margin: 8px 0 4px; }
+  .reco .why { font-size: .9rem; color: var(--senja-3); margin-top: 10px; font-style: italic; }
+  .price { font-weight: 700; color: var(--senja-2); }
+
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .item .emoji { font-size: 1.6rem; }
+  .item-head { display: flex; justify-content: space-between; gap: 8px; }
+  .item-name { font-weight: 600; }
+  .item-desc { color: var(--muted); font-size: .88rem; }
+  .tag {
+    display: inline-block; font-size: .72rem; padding: 2px 8px; margin-top: 6px;
+    border-radius: 999px; background: #f6e6d8; color: var(--senja-3);
+  }
+  .note { margin-top: 40px; font-size: .82rem; color: var(--muted); text-align: center; }
+  .note a { color: var(--senja-3); }
+
+  @media (prefers-reduced-motion: reduce) { header { transition: none; } }
+</style>
 </head>
 <body data-cuaca="cerah">
-  <header class="hero">
-    <p class="eyebrow">Selamat datang di</p>
-    <h1>Kedai Kopi Senja</h1>
-    <p class="tagline">Menu pilihan yang menyesuaikan cuaca hari ini.</p>
-  </header>
 
-  <main>
-    <section class="cuaca" aria-labelledby="judul-cuaca">
-      <h2 id="judul-cuaca" class="visually-hidden">Cuaca saat ini</h2>
-      <div class="cuaca-ringkas">
-        <span id="ikon-cuaca" class="cuaca-ikon" aria-hidden="true">⏳</span>
-        <div>
-          <p id="label-cuaca" class="cuaca-label">Memuat…</p>
-          <p id="detail-cuaca" class="cuaca-detail"></p>
-        </div>
+<header>
+  <h1>☕ Kedai Kopi Senja</h1>
+  <p>Menu yang menyesuaikan cuaca hari ini</p>
+</header>
+
+<main>
+  <section class="weather-card" aria-live="polite">
+    <div class="weather-now">
+      <div class="weather-icon" id="wIcon" aria-hidden="true">⏳</div>
+      <div>
+        <div class="weather-label" id="wLabel">Mengecek cuaca…</div>
+        <div class="weather-sub" id="wSub">Mohon tunggu sebentar</div>
       </div>
-      <p id="pesan-cuaca" class="cuaca-pesan"></p>
-      <p id="status-cuaca" class="status" role="status" aria-live="polite"></p>
-    </section>
+    </div>
+    <div class="weather-pick">
+      <div class="weather-sub" style="margin-bottom:6px">Atau pilih cuaca sendiri:</div>
+      <div class="manual" id="manual" role="group" aria-label="Pilih cuaca"></div>
+      <button type="button" class="btn btn-auto" id="btnAuto">📍 Deteksi otomatis lagi</button>
+    </div>
+  </section>
 
-    <section aria-labelledby="judul-rekomendasi">
-      <h2 id="judul-rekomendasi">3 Rekomendasi Untukmu</h2>
-      <ol id="daftar-rekomendasi" class="rekomendasi" aria-live="polite"></ol>
-    </section>
+  <h2>3 Rekomendasi untuk Kamu</h2>
+  <p class="section-sub" id="recoSub">Dipilih berdasarkan cuaca saat ini.</p>
+  <div class="reco-grid" id="reco" aria-live="polite"></div>
 
-    <section class="kontrol" aria-labelledby="judul-kontrol">
-      <h2 id="judul-kontrol">Cuaca berbeda? Pilih sendiri</h2>
-      <div id="pilihan-cuaca" class="pilihan" role="group" aria-label="Pilih cuaca"></div>
-      <button id="tombol-otomatis" type="button" class="tombol-sekunder">📍 Deteksi otomatis lagi</button>
-    </section>
+  <h2>Menu Lengkap</h2>
+  <div class="filter" id="filter" role="group" aria-label="Filter kategori"></div>
+  <div class="menu-list" id="menu"></div>
 
-    <section aria-labelledby="judul-menu">
-      <h2 id="judul-menu">Menu Lengkap</h2>
-      <div id="menu-lengkap" class="menu-lengkap"></div>
-    </section>
-  </main>
+  <p class="note">Semua menu dan harga di halaman ini adalah data contoh (dummy).<br>
+  Data cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; jika gagal dimuat, pilih cuaca secara manual.</p>
+</main>
 
-  <footer>
-    <p>Menu dan harga adalah contoh (dummy). Data cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
-  </footer>
+<script>
+/* @logika-mulai — bagian ini tanpa DOM, dites oleh tests/rekomendasi.test.js */
 
-  <script type="module" src="js/app.js"></script>
+/* ===================== DATA MENU (DUMMY) ===================== */
+// skor: seberapa cocok menu untuk tiap kondisi cuaca (0–3)
+const MENU = [
+  { id: 1,  nama: "Kopi Susu Senja",       kategori: "Kopi",     harga: 22000, emoji: "🧋", desc: "Espresso, susu segar, gula aren. Menu andalan.",            skor: { panas: 3, cerah: 3, berawan: 2, hujan: 1, badai: 1, berkabut: 1, dingin: 1 } },
+  { id: 2,  nama: "Es Kopi Kelapa",        kategori: "Kopi",     harga: 25000, emoji: "🥥", desc: "Cold brew dengan air kelapa muda, segar banget.",          skor: { panas: 3, cerah: 2, berawan: 1, hujan: 0, badai: 0, berkabut: 0, dingin: 0 } },
+  { id: 3,  nama: "Kopi Tubruk Jahe",      kategori: "Kopi",     harga: 18000, emoji: "☕", desc: "Kopi tubruk panas dengan jahe bakar.",                    skor: { panas: 0, cerah: 1, berawan: 2, hujan: 3, badai: 3, berkabut: 2, dingin: 3 } },
+  { id: 4,  nama: "Cappuccino Kayu Manis", kategori: "Kopi",     harga: 26000, emoji: "🌰", desc: "Cappuccino hangat dengan taburan kayu manis.",            skor: { panas: 0, cerah: 1, berawan: 3, hujan: 2, badai: 2, berkabut: 3, dingin: 3 } },
+  { id: 5,  nama: "V60 Jingga",            kategori: "Kopi",     harga: 28000, emoji: "🫖", desc: "Manual brew biji lokal, notes jeruk dan karamel.",        skor: { panas: 1, cerah: 2, berawan: 3, hujan: 1, badai: 1, berkabut: 2, dingin: 1 } },
+  { id: 6,  nama: "Wedang Uwuh",           kategori: "Non-Kopi", harga: 17000, emoji: "🍵", desc: "Rempah hangat: secang, jahe, cengkih, kayu manis.",       skor: { panas: 0, cerah: 0, berawan: 1, hujan: 3, badai: 3, berkabut: 2, dingin: 3 } },
+  { id: 7,  nama: "Cokelat Panas Lava",    kategori: "Non-Kopi", harga: 24000, emoji: "🍫", desc: "Cokelat pekat panas dengan marshmallow.",                skor: { panas: 0, cerah: 0, berawan: 2, hujan: 3, badai: 3, berkabut: 3, dingin: 3 } },
+  { id: 8,  nama: "Es Teh Lemon Senja",    kategori: "Non-Kopi", harga: 15000, emoji: "🍋", desc: "Teh melati dingin dengan perasan lemon dan madu.",        skor: { panas: 3, cerah: 3, berawan: 1, hujan: 0, badai: 0, berkabut: 0, dingin: 0 } },
+  { id: 9,  nama: "Matcha Latte Dingin",   kategori: "Non-Kopi", harga: 27000, emoji: "🍃", desc: "Matcha creamy di atas es.",                              skor: { panas: 2, cerah: 3, berawan: 2, hujan: 0, badai: 0, berkabut: 0, dingin: 0 } },
+  { id: 10, nama: "Pisang Goreng Keju",    kategori: "Camilan",  harga: 16000, emoji: "🍌", desc: "Pisang kepok goreng renyah, keju dan susu kental manis.", skor: { panas: 1, cerah: 1, berawan: 2, hujan: 3, badai: 2, berkabut: 3, dingin: 2 } },
+  { id: 11, nama: "Indomie Rebus Senja",   kategori: "Camilan",  harga: 20000, emoji: "🍜", desc: "Mie kuah telur, cabai rawit, dan sawi.",                 skor: { panas: 0, cerah: 0, berawan: 1, hujan: 3, badai: 3, berkabut: 2, dingin: 3 } },
+  { id: 12, nama: "Roti Bakar Srikaya",    kategori: "Camilan",  harga: 18000, emoji: "🍞", desc: "Roti bakar mentega dengan selai srikaya.",               skor: { panas: 1, cerah: 2, berawan: 2, hujan: 2, badai: 2, berkabut: 2, dingin: 2 } },
+  { id: 13, nama: "Es Campur Kedai",       kategori: "Camilan",  harga: 19000, emoji: "🍧", desc: "Serutan es, cincau, kolang-kaling, sirup cocopandan.",   skor: { panas: 3, cerah: 2, berawan: 0, hujan: 0, badai: 0, berkabut: 0, dingin: 0 } },
+];
+
+const CUACA = {
+  panas:    { icon: "🔥", label: "Panas terik",       alasan: "Lagi panas, yang dingin dan segar paling pas." },
+  cerah:    { icon: "☀️", label: "Cerah",             alasan: "Cuaca cerah, cocok untuk minuman ringan dan segar." },
+  berawan:  { icon: "⛅", label: "Berawan / Mendung", alasan: "Langit mendung, enaknya yang hangat dan santai." },
+  hujan:    { icon: "🌧️", label: "Hujan",             alasan: "Hujan turun, saatnya yang hangat dan mengenyangkan." },
+  badai:    { icon: "⛈️", label: "Badai petir",       alasan: "Lagi badai, mending duduk lama di kedai dengan yang hangat." },
+  berkabut: { icon: "🌫️", label: "Berkabut",          alasan: "Kabut tebal, pas untuk yang hangat dan manis." },
+  dingin:   { icon: "🧣", label: "Dingin / Sejuk",    alasan: "Udara sejuk, cari yang menghangatkan badan." },
+};
+
+// Batas suhu (°C) — angka perkiraan, sesuaikan dengan lokasi kedai.
+const SUHU_DINGIN = 22; // di bawah ini dianggap dingin
+const SUHU_PANAS = 31;  // mulai angka ini (dan langit cerah) dianggap panas terik
+
+/* ===================== LOGIKA CUACA ===================== */
+// Kode cuaca WMO yang dipakai Open-Meteo (lihat https://open-meteo.com/en/docs)
+function kondisiDariCuaca(code, suhu) {
+  if (code >= 95) return "badai";                                          // badai petir
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "hujan"; // gerimis & hujan
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "dingin"; // salju
+  if (code === 45 || code === 48) return "berkabut";
+  if (suhu !== null && suhu < SUHU_DINGIN) return "dingin";
+  if (suhu !== null && suhu >= SUHU_PANAS && code <= 2) return "panas";
+  if (code === 0 || code === 1) return "cerah";
+  return "berawan";                                                        // 2, 3, dan kode lain
+}
+
+// Ambil 3 rekomendasi: skor tertinggi, seri → lebih murah dulu.
+// Usahakan kategori bervariasi (maks. 1 per kategori); kalau kurang, lengkapi dari sisa.
+function rekomendasi(kondisi, jumlah = 3) {
+  const urut = [...MENU].sort((a, b) => (b.skor[kondisi] - a.skor[kondisi]) || (a.harga - b.harga));
+  const hasil = [];
+  for (const item of urut) {
+    if (hasil.length < jumlah && !hasil.some(h => h.kategori === item.kategori)) hasil.push(item);
+  }
+  for (const item of urut) {
+    if (hasil.length < jumlah && !hasil.includes(item)) hasil.push(item);
+  }
+  return hasil;
+}
+
+/* @logika-selesai */
+
+/* ===================== RENDER ===================== */
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+let kondisiAktif = null;
+let filterAktif = "Semua";
+
+function setCuaca(kondisi, sub) {
+  kondisiAktif = kondisi;
+  const c = CUACA[kondisi];
+  document.body.dataset.cuaca = kondisi;
+  document.getElementById("wIcon").textContent = c.icon;
+  document.getElementById("wLabel").textContent = c.label;
+  document.getElementById("wSub").textContent = sub;
+  document.getElementById("recoSub").textContent = c.alasan;
+  document.querySelectorAll("#manual button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.k === kondisi)));
+  renderReko();
+}
+
+function renderReko() {
+  const label = CUACA[kondisiAktif].label.toLowerCase();
+  document.getElementById("reco").innerHTML = rekomendasi(kondisiAktif).map((m, i) => `
+    <article class="reco">
+      <span class="rank">#${i + 1}</span>
+      <div class="emoji" aria-hidden="true">${m.emoji}</div>
+      <h3>${m.nama}</h3>
+      <div class="item-desc">${m.desc}</div>
+      <div class="price" style="margin-top:8px">${rupiah(m.harga)}</div>
+      <div class="why">Cocok untuk cuaca ${label}</div>
+    </article>`).join("");
+}
+
+function renderFilter() {
+  const kategori = ["Semua", ...new Set(MENU.map(m => m.kategori))];
+  document.getElementById("filter").innerHTML = kategori.map(k =>
+    `<button type="button" class="btn ${k === filterAktif ? "btn-primary" : ""}" aria-pressed="${k === filterAktif}" data-f="${k}">${k}</button>`).join("");
+  document.querySelectorAll("#filter button").forEach(b =>
+    b.onclick = () => { filterAktif = b.dataset.f; renderFilter(); renderMenu(); });
+}
+
+function renderMenu() {
+  const list = MENU.filter(m => filterAktif === "Semua" || m.kategori === filterAktif);
+  document.getElementById("menu").innerHTML = list.map(m => `
+    <div class="item">
+      <div class="emoji" aria-hidden="true">${m.emoji}</div>
+      <div style="flex:1">
+        <div class="item-head"><span class="item-name">${m.nama}</span><span class="price">${rupiah(m.harga)}</span></div>
+        <div class="item-desc">${m.desc}</div>
+        <span class="tag">${m.kategori}</span>
+      </div>
+    </div>`).join("");
+}
+
+function renderManual() {
+  document.getElementById("manual").innerHTML = Object.entries(CUACA).map(([k, c]) =>
+    `<button type="button" data-k="${k}" aria-pressed="false">${c.icon} ${c.label}</button>`).join("");
+  document.querySelectorAll("#manual button").forEach(b =>
+    b.onclick = () => setCuaca(b.dataset.k, "Dipilih manual"));
+}
+
+/* ===================== AMBIL CUACA ===================== */
+// Lokasi cadangan kalau izin lokasi ditolak — ganti dengan koordinat kedai.
+const LOKASI_DEFAULT = { lat: -6.2, lon: 106.82, nama: "Jakarta (lokasi default)" };
+
+function ambilLokasi() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) return resolve(LOKASI_DEFAULT);
+    navigator.geolocation.getCurrentPosition(
+      p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, nama: "lokasimu" }),
+      () => resolve(LOKASI_DEFAULT),
+      { timeout: 8000, maximumAge: 10 * 60 * 1000 }
+    );
+  });
+}
+
+async function muatCuaca() {
+  document.getElementById("wIcon").textContent = "⏳";
+  document.getElementById("wLabel").textContent = "Mengecek cuaca…";
+  document.getElementById("wSub").textContent = "Mohon tunggu sebentar";
+  try {
+    const lok = await ambilLokasi();
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lok.lat}&longitude=${lok.lon}&current=temperature_2m,weather_code&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const suhu = data.current?.temperature_2m ?? null;
+    const code = data.current?.weather_code ?? 2;
+    const kondisi = kondisiDariCuaca(code, suhu);
+    setCuaca(kondisi, `${suhu !== null ? Math.round(suhu) + "°C · " : ""}${lok.nama}`);
+  } catch (e) {
+    console.warn("Gagal memuat cuaca:", e);
+    setCuaca("cerah", "Cuaca tidak bisa dimuat — pilih manual di samping");
+  }
+}
+
+/* ===================== INIT ===================== */
+renderManual();
+renderFilter();
+renderMenu();
+document.getElementById("btnAuto").onclick = muatCuaca;
+muatCuaca();
+</script>
 </body>
 </html>

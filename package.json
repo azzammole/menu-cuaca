@@ -1,7 +1,7 @@
 {
   "name": "menu-cuaca",
   "version": "1.0.0",
-  "description": "Menu Kedai Kopi Senja dengan 3 rekomendasi berdasarkan cuaca",
+  "description": "Menu Kedai Kopi Senja dengan 3 rekomendasi berdasarkan cuaca (satu file index.html)",
   "private": true,
   "type": "module",
   "scripts": {
