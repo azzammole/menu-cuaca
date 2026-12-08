@@ -4,317 +4,256 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kedai Kopi Senja — Menu Sesuai Cuaca</title>
-<meta name="description" content="Tiga pilihan menu Kedai Kopi Senja yang paling pas dengan cuaca hari ini.">
-<meta name="theme-color" content="#2b2a6b">
+<meta name="description" content="Menu Kedai Kopi Senja yang menyesuaikan cuaca hari ini.">
+<meta name="theme-color" content="#f7f1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
   /* ================= TOKEN ================= */
   :root {
-    --kopi: #2a1a14;        /* teks utama */
-    --kopi-redup: #6e5a52;  /* teks sekunder */
-    --lembayung: #5b3d8c;   /* aksen utama: tombol aktif, harga */
-    --jingga: #ff9f43;      /* matahari terbenam: sorotan */
-    --kabut: #f4f1f8;       /* latar halaman */
-    --putih: #ffffff;
-    --garis: #e4dcef;
+    --krim: #f7f1e8;        /* latar halaman */
+    --kartu: #fffdf9;       /* permukaan kartu */
+    --kopi: #3b2a22;        /* teks utama */
+    --kopi-redup: #76604f;  /* teks sekunder */
+    --karamel: #9a5a2c;     /* harga */
+    --latte: #ecdcc8;       /* latar ilustrasi kopi */
+    --sage: #dfe7d5;        /* latar ilustrasi non-kopi */
+    --mentega: #f6e5c8;     /* latar ilustrasi camilan */
+    --sage-tua: #5f7656;
+    --garis: #e8dccb;
 
-    --font-judul: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --font-judul: "Young Serif", Georgia, "Times New Roman", serif;
     --font-teks: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-    /* langit default = senja, ditimpa per cuaca di bawah */
-    --langit: linear-gradient(170deg, #2b2a6b 0%, #6b3f8f 42%, #e0688a 72%, #ffa04a 100%);
-    --teks-langit: #ffffff;
-    --teks-langit-redup: rgba(255, 255, 255, .86);
-    --kaca: rgba(255, 255, 255, .16);
-    --kaca-garis: rgba(255, 255, 255, .35);
+    --jendela: #ffe4c4;     /* warna jendela lengkung, mengikuti cuaca */
+    --r-besar: 28px;
   }
-
-  body[data-cuaca="panas"] {
-    --langit: linear-gradient(170deg, #ff6a2b 0%, #ff9a3c 45%, #ffcb6b 100%);
-    --teks-langit: #2a1208; --teks-langit-redup: #4a2412;
-    --kaca: rgba(255, 255, 255, .3); --kaca-garis: rgba(80, 30, 0, .25);
-  }
-  body[data-cuaca="cerah"]    { --langit: linear-gradient(170deg, #2b2a6b 0%, #6b3f8f 42%, #e0688a 72%, #ffa04a 100%); }
-  body[data-cuaca="berawan"]  { --langit: linear-gradient(170deg, #4d4766 0%, #7a7290 55%, #a99fb6 100%); }
-  body[data-cuaca="hujan"]    { --langit: linear-gradient(170deg, #1b2740 0%, #2f4466 55%, #4a6286 100%); }
-  body[data-cuaca="badai"]    { --langit: linear-gradient(170deg, #0c0e1c 0%, #1b2034 55%, #2b3250 100%); }
-  body[data-cuaca="berkabut"] { --langit: linear-gradient(170deg, #4f5a61 0%, #7d878d 55%, #aab2b7 100%); }
-  body[data-cuaca="dingin"]   { --langit: linear-gradient(170deg, #22507a 0%, #4f84ae 55%, #9cc4e0 100%); }
+  body[data-cuaca="panas"]    { --jendela: #ffd3a6; }
+  body[data-cuaca="cerah"]    { --jendela: #ffe4c4; }
+  body[data-cuaca="berawan"]  { --jendela: #e4dde7; }
+  body[data-cuaca="hujan"]    { --jendela: #cbd9e6; }
+  body[data-cuaca="badai"]    { --jendela: #b3bacb; }
+  body[data-cuaca="berkabut"] { --jendela: #e0e3df; }
+  body[data-cuaca="dingin"]   { --jendela: #d3e5f2; }
 
   /* ================= DASAR ================= */
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    background: var(--krim);
+    color: var(--kopi);
     font-family: var(--font-teks);
     font-size: 1rem;
-    line-height: 1.55;
-    color: var(--kopi);
-    background: var(--kabut);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: var(--font-judul); font-weight: 700; line-height: 1.15; margin: 0; }
+  h1, h2, h3 { font-family: var(--font-judul); font-weight: 400; line-height: 1.15; margin: 0; }
   button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--jingga); outline-offset: 3px; border-radius: 6px; }
-  .wadah { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+  :focus-visible { outline: 3px solid var(--sage-tua); outline-offset: 3px; border-radius: 8px; }
+  .wadah { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+  svg { display: block; width: 100%; height: 100%; }
 
-  /* ================= LANGIT (HERO) ================= */
-  .langit {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--langit);
-    color: var(--teks-langit);
-    padding: 1.25rem 0 7.5rem;
-  }
-  .langit-atas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .merek { font-family: var(--font-judul); font-weight: 500; font-size: .95rem; letter-spacing: .02em; }
+  /* ================= BAR ATAS ================= */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.25rem 0; }
+  .logo { font-family: var(--font-judul); font-size: 1.35rem; }
+  .logo small { display: block; font-family: var(--font-teks); font-size: .78rem; color: var(--kopi-redup); margin-top: .1rem; }
   .cuaca-kini {
-    display: inline-flex; align-items: center; gap: .55rem;
-    padding: .4rem .9rem .4rem .55rem;
-    border-radius: 999px;
-    background: var(--kaca);
-    border: 1px solid var(--kaca-garis);
-    backdrop-filter: blur(6px);
-    font-size: .9rem;
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--kartu); border: 1px solid var(--garis); border-radius: 999px;
+    padding: .4rem .95rem .4rem .6rem; font-size: .9rem;
   }
-  .cuaca-kini .ikon { font-size: 1.35rem; line-height: 1; }
+  .cuaca-kini .ikon { font-size: 1.2rem; line-height: 1; }
   .cuaca-kini strong { font-weight: 700; }
-  .cuaca-kini span { color: var(--teks-langit-redup); }
+  .cuaca-kini span:last-child { color: var(--kopi-redup); }
 
-  .langit h1 {
-    margin-top: clamp(2.5rem, 8vw, 4.5rem);
-    max-width: 14ch;
-    font-size: clamp(2.1rem, 6.4vw, 4.25rem);
-    letter-spacing: -.01em;
-    text-wrap: balance;
+  /* ================= SOROTAN (pilihan #1) ================= */
+  .sorotan {
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+    padding: clamp(1rem, 4vw, 3rem) 0 2rem;
   }
-  .langit .pengantar {
-    margin: 1rem 0 0;
-    max-width: 46ch;
-    font-size: 1.05rem;
-    color: var(--teks-langit-redup);
+  .sorotan h1 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); text-wrap: balance; max-width: 15ch; }
+  .sorotan .pengantar { margin: 1rem 0 1.75rem; color: var(--kopi-redup); max-width: 42ch; font-size: 1.05rem; }
+  .utama-info { background: var(--kartu); border-radius: var(--r-besar); padding: 1.25rem 1.4rem; border: 1px solid var(--garis); max-width: 30rem; }
+  .utama-info .label { font-size: .85rem; color: var(--sage-tua); font-weight: 700; }
+  .utama-info h2 { font-size: 1.7rem; margin: .2rem 0 .35rem; }
+  .utama-info p { margin: 0; color: var(--kopi-redup); }
+  .harga-pil {
+    display: inline-block; margin-top: .9rem; padding: .35rem .9rem; border-radius: 999px;
+    background: var(--kopi); color: var(--krim); font-weight: 700;
   }
 
-  /* efek cuaca: hanya di langit, supaya daftar menu tetap tenang dan mudah dibaca */
-  .langit::before, .langit::after {
-    content: ""; position: absolute; inset: -20%; z-index: -1;
-    opacity: 0; transition: opacity .8s ease; pointer-events: none;
+  /* jendela lengkung: bingkai khas kafe, warnanya mengikuti cuaca */
+  .jendela {
+    position: relative; isolation: isolate; overflow: hidden;
+    aspect-ratio: 4 / 5; max-height: 560px; width: 100%; justify-self: center;
+    border-radius: 999px 999px var(--r-besar) var(--r-besar);
+    background: var(--jendela);
+    transition: background-color .6s ease;
+    display: grid; place-items: end center;
+    padding: 12% 8% 6%;
   }
-  body[data-cuaca="cerah"] .langit::before,
-  body[data-cuaca="panas"] .langit::before {
-    opacity: 1;
-    background: radial-gradient(circle at 80% 78%, rgba(255, 236, 170, .95) 0 6%, rgba(255, 190, 110, .45) 13%, transparent 30%);
+  .jendela .gambar { width: 100%; max-width: 380px; aspect-ratio: 1; }
+
+  /* efek cuaca hanya di dalam jendela */
+  .jendela::before, .jendela::after {
+    content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+    opacity: 0; transition: opacity .6s ease;
+  }
+  body[data-cuaca="cerah"] .jendela::before,
+  body[data-cuaca="panas"] .jendela::before {
+    opacity: 1; background: radial-gradient(circle at 70% 30%, rgba(255, 250, 225, .95) 0 7%, rgba(255, 210, 140, .5) 15%, transparent 32%);
     animation: sinar 7s ease-in-out infinite alternate;
   }
-  body[data-cuaca="panas"] .langit::before {
-    background: radial-gradient(circle at 82% 26%, rgba(255, 250, 220, .95) 0 6%, rgba(255, 230, 150, .5) 14%, transparent 32%);
-  }
-  body[data-cuaca="berawan"] .langit::before {
-    opacity: .85;
+  body[data-cuaca="berawan"] .jendela::before {
+    opacity: 1;
     background:
-      radial-gradient(ellipse 22% 10% at 18% 30%, rgba(255,255,255,.55), transparent 70%),
-      radial-gradient(ellipse 30% 12% at 66% 20%, rgba(255,255,255,.45), transparent 70%),
-      radial-gradient(ellipse 26% 11% at 85% 62%, rgba(255,255,255,.4), transparent 70%);
-    animation: awan 45s linear infinite alternate;
+      radial-gradient(ellipse 26% 9% at 30% 28%, rgba(255,255,255,.9), transparent 70%),
+      radial-gradient(ellipse 30% 10% at 70% 20%, rgba(255,255,255,.8), transparent 70%);
+    animation: awan 30s ease-in-out infinite alternate;
   }
-  body[data-cuaca="hujan"] .langit::after,
-  body[data-cuaca="badai"] .langit::after {
-    opacity: .5;
-    background-image: repeating-linear-gradient(100deg, rgba(210, 225, 255, .55) 0 1px, transparent 1px 18px);
-    background-size: 120px 120px;
-    animation: hujan .45s linear infinite;
+  body[data-cuaca="hujan"] .jendela::after,
+  body[data-cuaca="badai"] .jendela::after {
+    opacity: .7;
+    background-image: repeating-linear-gradient(100deg, rgba(70, 100, 140, .35) 0 1.5px, transparent 1.5px 18px);
+    background-size: 120px 120px; animation: hujan .5s linear infinite;
   }
-  body[data-cuaca="badai"] .langit::after { opacity: .7; animation-duration: .3s; }
-  body[data-cuaca="badai"] .langit::before { background: #e8eeff; animation: kilat 7s steps(1, end) infinite; }
-  body[data-cuaca="berkabut"] .langit::before {
-    opacity: .6;
-    background: repeating-linear-gradient(180deg, transparent 0 50px, rgba(255,255,255,.6) 80px, transparent 130px);
-    filter: blur(16px);
-    animation: kabut 22s ease-in-out infinite alternate;
+  body[data-cuaca="badai"] .jendela::before { background: #ffffff; animation: kilat 7s steps(1, end) infinite; }
+  body[data-cuaca="berkabut"] .jendela::before {
+    opacity: .8; filter: blur(14px);
+    background: repeating-linear-gradient(180deg, transparent 0 40px, rgba(255,255,255,.85) 70px, transparent 110px);
+    animation: kabut 20s ease-in-out infinite alternate;
   }
-  body[data-cuaca="dingin"] .langit::after {
-    opacity: .6;
-    background-image:
-      radial-gradient(circle, rgba(255,255,255,.95) 0 2px, transparent 3px),
-      radial-gradient(circle, rgba(255,255,255,.65) 0 1.5px, transparent 2.5px);
-    background-size: 90px 90px, 55px 55px;
-    background-position: 0 0, 25px 35px;
+  body[data-cuaca="dingin"] .jendela::after {
+    opacity: 1;
+    background-image: radial-gradient(circle, #ffffff 0 2.5px, transparent 3.5px), radial-gradient(circle, rgba(255,255,255,.8) 0 1.5px, transparent 2.5px);
+    background-size: 70px 70px, 45px 45px; background-position: 0 0, 20px 30px;
     animation: salju 12s linear infinite;
   }
-  @keyframes sinar { from { transform: scale(1); } to { transform: scale(1.07); } }
-  @keyframes awan  { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+  @keyframes sinar { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes awan  { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
   @keyframes hujan { to { background-position: -22px 120px; } }
-  @keyframes kabut { from { transform: translate(-4%, -2%); } to { transform: translate(4%, 2%); } }
-  @keyframes salju { to { background-position: 30px 90px, -20px 145px; } }
-  @keyframes kilat { 0%, 90%, 93%, 100% { opacity: 0; } 91% { opacity: .5; } 94% { opacity: .3; } 95% { opacity: 0; } }
+  @keyframes kabut { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
+  @keyframes salju { to { background-position: 30px 70px, -20px 135px; } }
+  @keyframes kilat { 0%, 90%, 93%, 100% { opacity: 0; } 91% { opacity: .7; } 94% { opacity: .4; } 95% { opacity: 0; } }
 
-  /* ================= PILIHAN HARI INI ================= */
-  .pilihan { margin-top: -5.5rem; position: relative; }
-  .pilihan-judul { font-size: 1rem; font-weight: 500; color: var(--teks-langit); margin-bottom: .9rem; }
-  .picks {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; gap: 1rem;
-    grid-template-columns: 1.35fr 1fr;
-    grid-template-rows: auto auto;
+  /* ================= TEMAN YANG COCOK (#2, #3) ================= */
+  .teman h2, .bagian h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .ket { margin: .3rem 0 1.1rem; color: var(--kopi-redup); }
+  .teman-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .teman-kartu {
+    display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.1rem; align-items: center;
+    background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--r-besar); padding: .8rem;
   }
-  .pick {
-    background: var(--putih);
-    border-radius: 22px;
-    padding: 1.1rem 1.2rem;
-    display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: center;
-    box-shadow: 0 1px 0 var(--garis), 0 14px 32px -18px rgba(43, 26, 80, .45);
+  .teman-kartu .gambar {
+    aspect-ratio: 1; border-radius: 999px 999px 18px 18px; background: var(--jendela);
+    transition: background-color .6s ease; padding: .35rem;
   }
-  .pick .piring {
-    grid-row: span 4;
-    width: 3.6rem; height: 3.6rem; border-radius: 50%;
-    display: grid; place-items: center;
-    font-size: 1.9rem;
-    background: var(--kabut);
-  }
-  .pick h3 { font-size: 1.02rem; font-weight: 500; }
-  .pick p { margin: 0; font-size: .9rem; color: var(--kopi-redup); }
-  .pick .harga { font-weight: 700; color: var(--lembayung); }
-  .pick .urutan { font-size: .8rem; color: var(--kopi-redup); }
+  .teman-kartu h3 { font-size: 1.2rem; }
+  .teman-kartu p { margin: .2rem 0 .4rem; font-size: .9rem; color: var(--kopi-redup); }
+  .harga { font-weight: 700; color: var(--karamel); }
 
-  /* pilihan pertama: paling besar, piringnya memakai warna langit */
-  .pick.utama {
-    grid-row: span 2;
-    grid-template-columns: 1fr;
-    align-content: start;
-    padding: 1.5rem 1.5rem 1.6rem;
-    gap: .5rem;
-  }
-  .pick.utama .piring {
-    grid-row: auto;
-    width: 6.5rem; height: 6.5rem; font-size: 3.6rem;
-    background: var(--langit);
-    margin-bottom: .6rem;
-  }
-  .pick.utama h3 { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; }
-  .pick.utama p { font-size: 1rem; max-width: 38ch; }
-  .pick.utama .harga { font-size: 1.25rem; margin-top: .35rem; }
-  .pick.utama .urutan {
-    justify-self: start;
-    padding: .25rem .7rem; border-radius: 999px;
-    background: #fff0dd; color: #8a4300; font-weight: 700;
-  }
+  /* gerak saat cuaca diganti: menunjukkan pilihan sudah berubah */
+  .ganti .anim { animation: muncul .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .ganti .anim:nth-child(2) { animation-delay: .08s; }
+  @keyframes muncul { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-  /* gerak satu-satunya selain langit: pilihan berganti saat cuaca diganti */
-  .picks.ganti .pick { animation: muncul .45s cubic-bezier(.2, .7, .2, 1) both; }
-  .picks.ganti .pick:nth-child(2) { animation-delay: .07s; }
-  .picks.ganti .pick:nth-child(3) { animation-delay: .14s; }
-  @keyframes muncul { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-  /* ================= GANTI CUACA ================= */
-  .bagian { margin-top: 3.25rem; }
-  .bagian h2 { font-size: 1.3rem; }
-  .bagian .ket { margin: .35rem 0 1rem; color: var(--kopi-redup); }
+  /* ================= PILIH CUACA ================= */
+  .bagian { margin-top: clamp(3rem, 7vw, 4.5rem); }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chip, .tab, .btn-teks {
-    border: 1px solid var(--garis);
-    background: var(--putih);
-    border-radius: 999px;
-    padding: .5rem .95rem;
-    font-size: .92rem;
-    transition: background-color .15s, border-color .15s, color .15s;
+  .chip, .tab {
+    border: 1px solid var(--garis); background: var(--kartu); border-radius: 999px;
+    padding: .55rem 1rem; font-size: .92rem;
+    transition: background-color .15s, color .15s, border-color .15s;
   }
-  .chip:hover, .tab:hover { border-color: var(--lembayung); }
-  .chip[aria-pressed="true"], .tab[aria-pressed="true"] {
-    background: var(--lembayung); border-color: var(--lembayung); color: var(--putih);
-  }
-  .btn-teks {
-    margin-top: .85rem; border-color: transparent; background: transparent;
-    color: var(--lembayung); font-weight: 700; padding-inline: .2rem;
-    text-decoration: underline; text-underline-offset: 3px;
+  .chip:hover, .tab:hover { border-color: var(--kopi); }
+  .chip[aria-pressed="true"], .tab[aria-pressed="true"] { background: var(--kopi); border-color: var(--kopi); color: var(--krim); }
+  .lokasi {
+    margin-top: .9rem; border: 0; background: none; padding: .2rem 0;
+    color: var(--sage-tua); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
   }
 
   /* ================= MENU LENGKAP ================= */
-  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  .daftar {
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .menu-grid {
     list-style: none; margin: 0; padding: 0;
-    background: var(--putih);
-    border-radius: 22px;
-    box-shadow: 0 1px 0 var(--garis);
-    columns: 2 320px; column-gap: 2.5rem;
-    padding: .5rem 1.5rem;
+    display: grid; gap: 1.25rem 1rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   }
-  .baris {
-    break-inside: avoid;
-    display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: start;
-    padding: .9rem 0;
-    border-bottom: 1px solid var(--garis);
-  }
-  .baris .emoji { font-size: 1.6rem; line-height: 1.2; }
-  .baris .nama { font-weight: 700; }
-  .baris .desk { font-size: .88rem; color: var(--kopi-redup); }
-  .baris .harga { font-weight: 700; color: var(--lembayung); white-space: nowrap; }
+  .menu-kartu .gambar { aspect-ratio: 1; border-radius: 24px; padding: .5rem; }
+  .menu-kartu[data-kat="Kopi"] .gambar { background: var(--latte); }
+  .menu-kartu[data-kat="Non-Kopi"] .gambar { background: var(--sage); }
+  .menu-kartu[data-kat="Camilan"] .gambar { background: var(--mentega); }
+  .menu-kartu h3 { font-size: 1.12rem; margin-top: .7rem; }
+  .menu-kartu p { margin: .2rem 0 .35rem; font-size: .88rem; color: var(--kopi-redup); line-height: 1.5; }
   .andalan {
-    display: inline-block; margin-left: .4rem; padding: .05rem .5rem;
-    font-size: .72rem; font-weight: 700; vertical-align: 2px;
-    border-radius: 999px; background: #fff0dd; color: #8a4300;
+    display: inline-block; margin-bottom: .35rem; padding: .1rem .55rem; border-radius: 999px;
+    background: var(--kopi); color: var(--krim); font-size: .72rem; font-weight: 700;
   }
 
-  footer { margin: 3.5rem 0 2.5rem; font-size: .85rem; color: var(--kopi-redup); }
-  footer a { color: var(--lembayung); }
+  footer { margin: 4rem 0 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--garis); font-size: .85rem; color: var(--kopi-redup); }
+  footer a { color: var(--sage-tua); }
 
   /* ================= RESPONSIF ================= */
-  @media (max-width: 720px) {
-    .langit { padding-bottom: 6.5rem; }
-    .picks { grid-template-columns: 1fr; }
-    .pick.utama { grid-row: auto; }
-    .pick.utama .piring { width: 5.5rem; height: 5.5rem; font-size: 3rem; }
-    .daftar { padding: .25rem 1.1rem; }
+  @media (max-width: 760px) {
+    .sorotan { grid-template-columns: 1fr; }
+    .jendela { order: -1; max-width: 360px; }
+    .teman-grid { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .langit::before, .langit::after, .picks.ganti .pick { animation: none !important; }
-    .langit::before, .langit::after { transition: none; }
+    .jendela::before, .jendela::after, .ganti .anim { animation: none !important; }
+    .jendela, .teman-kartu .gambar { transition: none; }
   }
 </style>
 </head>
 <body data-cuaca="cerah">
 
-<header class="langit">
-  <div class="wadah">
-    <div class="langit-atas">
-      <div class="merek">Kedai Kopi Senja</div>
-      <div class="cuaca-kini" aria-live="polite">
-        <span class="ikon" id="wIcon" aria-hidden="true">⏳</span>
-        <strong id="wLabel">Mengecek cuaca</strong>
-        <span id="wSub"></span>
-      </div>
+<div class="wadah">
+  <header class="bar">
+    <div class="logo">kedai kopi senja<small>ngopi santai sampai senja</small></div>
+    <div class="cuaca-kini" aria-live="polite">
+      <span class="ikon" id="wIcon" aria-hidden="true">⏳</span>
+      <strong id="wLabel">Mengecek cuaca</strong>
+      <span id="wSub"></span>
     </div>
-    <h1 id="judul">Sebentar, kami lihat langit dulu.</h1>
-    <p class="pengantar">Menu kami berubah mengikuti cuaca. Ini tiga yang paling pas untuk sekarang.</p>
-  </div>
-</header>
+  </header>
 
-<main class="wadah">
-  <section class="pilihan" aria-labelledby="h-pilihan">
-    <h2 class="pilihan-judul" id="h-pilihan">Pilihan untuk cuaca ini</h2>
-    <ol class="picks" id="reco" aria-live="polite"></ol>
-  </section>
+  <main>
+    <section class="sorotan" id="sorotan" aria-labelledby="judul">
+      <div>
+        <h1 id="judul">Sebentar, kami lihat langit dulu.</h1>
+        <p class="pengantar">Menu kami menyesuaikan cuaca. Ini yang paling pas untuk dinikmati sekarang.</p>
+        <div class="utama-info anim" id="utamaInfo"></div>
+      </div>
+      <div class="jendela anim" id="utamaGambar" aria-hidden="true"></div>
+    </section>
 
-  <section class="bagian" aria-labelledby="h-cuaca">
-    <h2 id="h-cuaca">Cuaca di tempatmu beda?</h2>
-    <p class="ket">Pilih cuacanya, rekomendasi langsung menyesuaikan.</p>
-    <div class="chips" id="manual" role="group" aria-label="Pilih cuaca"></div>
-    <button type="button" class="btn-teks" id="btnAuto">📍 Cek cuaca di lokasiku lagi</button>
-  </section>
+    <section class="teman" aria-labelledby="h-teman">
+      <h2 id="h-teman">Cocok juga untuk cuaca ini</h2>
+      <p class="ket">Dua pilihan lain dari kategori berbeda.</p>
+      <div class="teman-grid" id="teman"></div>
+    </section>
 
-  <section class="bagian" aria-labelledby="h-menu">
-    <h2 id="h-menu">Menu lengkap</h2>
-    <p class="ket">Semua bisa dipesan langsung di kasir.</p>
-    <div class="tabs" id="filter" role="group" aria-label="Filter kategori"></div>
-    <ul class="daftar" id="menu"></ul>
-  </section>
+    <section class="bagian" aria-labelledby="h-cuaca">
+      <h2 id="h-cuaca">Cuaca di tempatmu beda?</h2>
+      <p class="ket">Pilih cuacanya, rekomendasi langsung menyesuaikan.</p>
+      <div class="chips" id="manual" role="group" aria-label="Pilih cuaca"></div>
+      <button type="button" class="lokasi" id="btnAuto">📍 Cek cuaca di lokasiku lagi</button>
+    </section>
+
+    <section class="bagian" aria-labelledby="h-menu">
+      <h2 id="h-menu">Menu lengkap</h2>
+      <p class="ket">Semua bisa dipesan langsung di kasir.</p>
+      <div class="tabs" id="filter" role="group" aria-label="Filter kategori"></div>
+      <ul class="menu-grid" id="menu"></ul>
+    </section>
+  </main>
 
   <footer>
-    Menu dan harga di halaman ini masih contoh (dummy).
+    Menu dan harga di halaman ini masih contoh (dummy), begitu juga ilustrasinya.
     Data cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
   </footer>
-</main>
+</div>
 
 <script>
 /* @logika-mulai — bagian ini tanpa DOM, dites oleh tests/rekomendasi.test.js */
@@ -380,6 +319,186 @@ function rekomendasi(kondisi, jumlah = 3) {
 
 /* @logika-selesai */
 
+/* ===================== ILUSTRASI MENU (SVG) =====================
+   Semua gambar digambar dengan kode (tanpa file gambar), gaya datar & lembut.
+   Ganti dengan foto asli nanti: cukup ubah fungsi gambarMenu(). */
+const GARIS = 'stroke="#3b2a22" stroke-opacity=".18" stroke-width="2"';
+
+function bayangan(cy = 182, rx = 52) {
+  return `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="7" fill="#3b2a22" opacity=".1"/>`;
+}
+function uap(x = 100, y = 30, warna = "#ffffff") {
+  return [-14, 0, 14].map((dx, i) =>
+    `<path d="M${x + dx} ${y + 28} c-8 -8 8 -12 0 -20 c-8 -8 8 -12 0 -20" fill="none" stroke="${warna}" stroke-width="4" stroke-linecap="round" opacity="${i === 1 ? .9 : .6}"/>`).join("");
+}
+function es(x, y, r = 0, s = 20) {
+  return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="5" transform="rotate(${r} ${x + s / 2} ${y + s / 2})" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>`;
+}
+function sedotan(warna = "#e9a3a0") {
+  return `<g transform="rotate(14 118 70)"><rect x="112" y="10" width="11" height="120" rx="5" fill="${warna}"/>
+    <rect x="112" y="22" width="11" height="6" fill="#fff" opacity=".6"/><rect x="112" y="40" width="11" height="6" fill="#fff" opacity=".6"/></g>`;
+}
+
+// Gelas tinggi untuk minuman dingin. lapisan: [{dari, warna}] dari atas ke bawah.
+function gelasEs(uid, lapisan, isi = "", hiasan = "", warnaSedotan) {
+  const bentuk = "M62 44 L138 44 L130 172 Q129 178 123 178 L77 178 Q71 178 70 172 Z";
+  const cair = lapisan.map((l, i) => {
+    const sampai = i + 1 < lapisan.length ? lapisan[i + 1].dari : 180;
+    return `<rect x="50" y="${l.dari}" width="100" height="${sampai - l.dari}" fill="${l.warna}"/>`;
+  }).join("");
+  return `${bayangan()}${warnaSedotan ? sedotan(warnaSedotan) : ""}
+    <defs><clipPath id="g${uid}"><path d="${bentuk}"/></clipPath></defs>
+    <path d="${bentuk}" fill="#ffffff" fill-opacity=".35"/>
+    <g clip-path="url(#g${uid})">${cair}${isi}</g>
+    <path d="${bentuk}" fill="none" ${GARIS}/>
+    <path d="M73 56 L80 162" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+    ${hiasan}`;
+}
+
+let nomorGambar = 0;
+function gambarMenu(m) {
+  const id = m.id;
+  const uid = `${id}-${++nomorGambar}`; // id unik per gambar, karena satu menu bisa tampil dua kali
+  let isi = "";
+  switch (id) {
+    case 1: // Kopi Susu Senja
+      isi = gelasEs(uid, [{ dari: 66, warna: "#a8714a" }, { dari: 100, warna: "#d9b48f" }, { dari: 128, warna: "#f3e6d4" }, { dari: 158, warna: "#9a5a2c" }],
+        es(76, 70, 12) + es(100, 82, -10) + es(84, 98, 30, 17), "", "#e9a3a0");
+      break;
+    case 2: // Es Kopi Kelapa
+      isi = gelasEs(uid, [{ dari: 64, warna: "#6f4428" }, { dari: 120, warna: "#5a341e" }],
+        es(78, 70, 8) + es(102, 76, -14) +
+        `<rect x="80" y="128" width="16" height="9" rx="4" fill="#fbf7ef" transform="rotate(-14 88 132)"/><rect x="104" y="146" width="18" height="9" rx="4" fill="#fbf7ef" transform="rotate(10 113 150)"/><rect x="92" y="160" width="14" height="8" rx="4" fill="#fbf7ef"/>`,
+        `<g transform="translate(128 40)"><path d="M-22 0 a22 22 0 0 0 44 0 Z" fill="#7a4d2b"/><path d="M-17 0 a17 17 0 0 0 34 0 Z" fill="#fbf7ef"/></g>`, "#8fa58a");
+      break;
+    case 8: // Es Teh Lemon Senja
+      isi = gelasEs(uid, [{ dari: 64, warna: "#e8a046" }, { dari: 130, warna: "#d47f2c" }],
+        es(78, 72, 10) + es(100, 90, -18) +
+        `<g transform="translate(96 140)"><circle r="13" fill="#f7dc6f" opacity=".9"/><circle r="9" fill="#fbeaa0"/></g>`,
+        `<g transform="translate(136 46)"><circle r="20" fill="#f4cf3f"/><circle r="16" fill="#fbe78f"/>
+          ${[0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="${(15 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(15 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f4cf3f" stroke-width="2"/>`).join("")}</g>`, "#f2c14e");
+      break;
+    case 9: // Matcha Latte Dingin
+      isi = gelasEs(uid, [{ dari: 64, warna: "#8fae63" }, { dari: 108, warna: "#b9cf93" }, { dari: 124, warna: "#f4efe0" }],
+        es(76, 72, 14) + es(102, 80, -8) + es(88, 130, 20, 17), "", "#8fa58a");
+      break;
+    case 13: // Es Campur Kedai
+      isi = `${bayangan(182, 46)}
+        <path d="M86 178 L114 178 L108 150 L92 150 Z" fill="#ffffff" fill-opacity=".55" ${GARIS}/>
+        <path d="M38 100 Q40 152 100 154 Q160 152 162 100 Z" fill="#ffffff" fill-opacity=".45" ${GARIS}/>
+        <path d="M44 104 Q48 146 100 148 Q152 146 156 104 Z" fill="#f6c6cf"/>
+        <path d="M46 104 Q52 40 100 38 Q148 40 154 104 Z" fill="#fbe3e8"/>
+        <path d="M60 70 q20 14 34 -2 q16 -14 36 6 q8 10 16 4" fill="none" stroke="#e46f86" stroke-width="7" stroke-linecap="round"/>
+        <path d="M58 92 q22 8 40 -4 q18 -10 44 4" fill="none" stroke="#e46f86" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <rect x="62" y="118" width="16" height="16" rx="3" fill="#2f3b2a"/><rect x="104" y="124" width="14" height="14" rx="3" fill="#2f3b2a"/>
+        <ellipse cx="90" cy="130" rx="8" ry="5" fill="#ffffff" opacity=".85"/><ellipse cx="132" cy="120" rx="8" ry="5" fill="#ffffff" opacity=".85"/>
+        <circle cx="100" cy="36" r="8" fill="#d8344f"/><path d="M100 28 q4 -10 12 -12" stroke="#5f7656" stroke-width="3" fill="none"/>`;
+      break;
+    case 4: // Cappuccino Kayu Manis
+      isi = `${bayangan(178, 70)}
+        <ellipse cx="100" cy="164" rx="72" ry="15" fill="#fbf6ef" ${GARIS}/>
+        <path d="M150 104 a20 18 0 1 1 -4 34" fill="none" stroke="#fbf6ef" stroke-width="10"/>
+        <path d="M150 104 a20 18 0 1 1 -4 34" fill="none" ${GARIS}/>
+        <path d="M46 92 L154 92 Q152 156 100 158 Q48 156 46 92 Z" fill="#fbf6ef" ${GARIS}/>
+        <ellipse cx="100" cy="92" rx="54" ry="13" fill="#b07a4f"/>
+        <ellipse cx="100" cy="92" rx="46" ry="9" fill="#e9d2b6"/>
+        <path d="M100 99 c-14 -8 -14 -18 -4 -18 c3 0 4 3 4 3 c0 0 1 -3 4 -3 c10 0 10 10 -4 18 Z" fill="#fff"/>
+        <g transform="rotate(-12 140 166)"><rect x="112" y="161" width="56" height="9" rx="4" fill="#8a4f2a"/><rect x="112" y="161" width="56" height="3" rx="1.5" fill="#b06c3c"/></g>
+        ${uap(100, 20, "#ffffff")}`;
+      break;
+    case 3: // Kopi Tubruk Jahe
+      isi = `${bayangan(180, 48)}
+        <ellipse cx="96" cy="170" rx="50" ry="10" fill="#fbf6ef" ${GARIS}/>
+        <defs><clipPath id="g${uid}"><path d="M66 84 L126 84 L120 162 Q119 168 113 168 L79 168 Q73 168 72 162 Z"/></clipPath></defs>
+        <path d="M66 84 L126 84 L120 162 Q119 168 113 168 L79 168 Q73 168 72 162 Z" fill="#fff" fill-opacity=".4"/>
+        <g clip-path="url(#g${uid})"><rect x="60" y="96" width="80" height="80" fill="#3a2418"/><rect x="60" y="150" width="80" height="20" fill="#24150e"/></g>
+        <path d="M66 84 L126 84 L120 162 Q119 168 113 168 L79 168 Q73 168 72 162 Z" fill="none" ${GARIS}/>
+        <path d="M76 94 L80 156" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(150 160) rotate(-14)"><path d="M-22 -6 q-6 -12 8 -14 q6 -8 16 -2 q12 -4 16 6 q10 4 4 14 q-2 10 -14 8 q-8 8 -18 2 q-14 2 -12 -14 Z" fill="#dcb27a"/>
+          <path d="M-12 -4 q6 4 0 8 M4 -8 q6 4 0 8" stroke="#b8894d" stroke-width="2" fill="none"/></g>
+        ${uap(96, 44, "#ffffff")}`;
+      break;
+    case 5: // V60 Jingga
+      isi = `${bayangan(182, 50)}
+        <defs><clipPath id="g${uid}"><path d="M80 82 L120 82 L120 96 Q152 110 150 142 Q148 178 100 178 Q52 178 50 142 Q48 110 80 96 Z"/></clipPath></defs>
+        <path d="M80 82 L120 82 L120 96 Q152 110 150 142 Q148 178 100 178 Q52 178 50 142 Q48 110 80 96 Z" fill="#fff" fill-opacity=".45"/>
+        <g clip-path="url(#g${uid})"><rect x="40" y="128" width="120" height="60" fill="#b8652a"/><rect x="40" y="128" width="120" height="6" fill="#d98a45"/></g>
+        <path d="M80 82 L120 82 L120 96 Q152 110 150 142 Q148 178 100 178 Q52 178 50 142 Q48 110 80 96 Z" fill="none" ${GARIS}/>
+        <rect x="76" y="88" width="48" height="16" rx="5" fill="#a9785a"/>
+        <path d="M60 30 L140 30 L114 74 L86 74 Z" fill="#fbf6ef" ${GARIS}/>
+        <path d="M68 36 L132 36" stroke="#e8d9c6" stroke-width="3"/>
+        <path d="M64 128 L68 166" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(154 168)"><path d="M-22 0 a22 22 0 0 1 44 0 Z" fill="#f08a2e"/><path d="M-17 0 a17 17 0 0 1 34 0 Z" fill="#f9b56b"/>
+          ${[30, 60, 90, 120, 150].map(a => `<line x1="0" y1="0" x2="${(-16 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(-16 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f08a2e" stroke-width="2"/>`).join("")}</g>`;
+      break;
+    case 6: // Wedang Uwuh
+      isi = `${bayangan(182, 50)}
+        <path d="M138 96 a22 22 0 1 1 0 52" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="10"/>
+        <defs><clipPath id="g${uid}"><path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z"/></clipPath></defs>
+        <path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z" fill="#fff" fill-opacity=".4"/>
+        <g clip-path="url(#g${uid})"><rect x="50" y="88" width="100" height="100" fill="#b8323a"/><rect x="50" y="88" width="100" height="10" fill="#cf4a4f"/></g>
+        <rect x="74" y="92" width="30" height="7" rx="3" transform="rotate(-10 89 95)" fill="#7a3f20"/>
+        <rect x="112" y="96" width="14" height="5" rx="2" fill="#8b2d1d"/>
+        <g fill="#3b2116"><circle cx="96" cy="112" r="3"/><circle cx="116" cy="120" r="3"/><circle cx="82" cy="128" r="3"/></g>
+        <path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z" fill="none" ${GARIS}/>
+        <path d="M70 84 L72 160" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        ${uap(100, 4, "#ffffff")}`;
+      break;
+    case 7: // Cokelat Panas Lava
+      isi = `${bayangan(182, 52)}
+        <path d="M140 100 a22 22 0 1 1 0 48" fill="none" stroke="#e8b7a8" stroke-width="11"/>
+        <path d="M58 80 L142 80 L140 166 Q139 178 126 178 L74 178 Q61 178 60 166 Z" fill="#e8b7a8" ${GARIS}/>
+        <ellipse cx="100" cy="80" rx="42" ry="9" fill="#5b3423"/>
+        <rect x="72" y="66" width="18" height="16" rx="5" fill="#fff"/><rect x="88" y="60" width="18" height="16" rx="5" fill="#fbe3e8" transform="rotate(10 97 68)"/>
+        <rect x="104" y="68" width="18" height="15" rx="5" fill="#fff" transform="rotate(-8 113 75)"/>
+        <path d="M66 96 q6 30 2 60" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>
+        ${uap(100, 8, "#ffffff")}`;
+      break;
+    case 10: // Pisang Goreng Keju
+      isi = `${bayangan(176, 78)}
+        <ellipse cx="100" cy="146" rx="82" ry="26" fill="#fbf6ef" ${GARIS}/>
+        <ellipse cx="100" cy="144" rx="66" ry="18" fill="#f1e6d6"/>
+        ${[[-14, 70, 126], [8, 100, 118], [-4, 128, 130]].map(([r, x, y]) =>
+          `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 34} ${y} q4 -16 34 -16 q30 0 34 16 q-4 14 -34 14 q-30 0 -34 -14 Z" fill="#d9932f"/>
+           <path d="M${x - 20} ${y - 4} q10 -4 16 2 M${x + 2} ${y - 6} q10 -2 14 4" stroke="#b46f1d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join("")}
+        <path d="M44 108 q16 -10 30 2 q14 10 28 -2 q14 -10 30 2 q12 8 22 -2" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#f7d24a">${[[60, 100], [74, 96], [90, 102], [104, 94], [118, 100], [132, 96], [146, 104], [82, 110], [112, 108], [68, 114], [128, 112]].map(([x, y]) =>
+          `<rect x="${x}" y="${y}" width="9" height="3.5" rx="1.5" transform="rotate(${(x * 7) % 50 - 25} ${x} ${y})"/>`).join("")}</g>`;
+      break;
+    case 11: // Indomie Rebus Senja
+      isi = `${bayangan(182, 66)}
+        <g transform="rotate(-18 120 40)"><rect x="70" y="34" width="110" height="5" rx="2.5" fill="#a9785a"/><rect x="70" y="44" width="110" height="5" rx="2.5" fill="#a9785a"/></g>
+        <path d="M28 100 L172 100 Q168 172 100 176 Q32 172 28 100 Z" fill="#8fa58a" ${GARIS}/>
+        <path d="M36 118 Q100 130 164 118" stroke="#fbf6ef" stroke-width="4" fill="none" opacity=".7"/>
+        <ellipse cx="100" cy="100" rx="72" ry="18" fill="#e9a04a"/>
+        <path d="M44 100 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0 q8 -10 14 0" fill="none" stroke="#f6d98a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54 92 q8 -8 16 0 q8 8 16 0 q8 -8 16 0" fill="none" stroke="#f6d98a" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="124" cy="92" rx="18" ry="12" fill="#fffaf0"/><circle cx="124" cy="92" r="7" fill="#f2a12e"/>
+        <path d="M66 104 q10 -14 22 -6 q-6 12 -22 6 Z" fill="#6f9a4b"/><path d="M146 104 q-10 -12 -20 -4 q6 10 20 4 Z" fill="#6f9a4b"/>
+        <path d="M96 88 q6 -6 12 0" stroke="#d8344f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        ${uap(100, 0, "#ffffff")}`;
+      break;
+    case 12: // Roti Bakar Srikaya
+      isi = `${bayangan(176, 74)}
+        <ellipse cx="100" cy="150" rx="80" ry="24" fill="#fbf6ef" ${GARIS}/>
+        <g transform="rotate(-6 100 120)">
+          <path d="M52 150 L52 96 q0 -22 24 -22 q6 -10 24 -10 q18 0 24 10 q24 0 24 22 L148 150 Z" fill="#c27a35"/>
+          <path d="M58 146 L58 98 q0 -16 20 -16 q6 -10 22 -10 q16 0 22 10 q20 0 20 16 L142 146 Z" fill="#efc27e"/>
+          <rect x="52" y="136" width="96" height="10" fill="#7fa34f"/>
+        </g>
+        <g transform="rotate(4 100 100)">
+          <path d="M56 136 L56 82 q0 -22 24 -22 q6 -10 24 -10 q18 0 24 10 q24 0 24 22 L152 136 Z" fill="#c27a35"/>
+          <path d="M62 132 L62 84 q0 -16 20 -16 q6 -10 22 -10 q16 0 22 10 q20 0 20 16 L146 132 Z" fill="#f3cf92"/>
+          <path d="M72 96 l50 22 M82 82 l50 22" stroke="#d99b55" stroke-width="3" opacity=".6"/>
+          <rect x="88" y="70" width="24" height="18" rx="4" fill="#fbe7a6"/>
+        </g>`;
+      break;
+    default:
+      isi = `<text x="100" y="120" font-size="80" text-anchor="middle">${m.emoji}</text>`;
+  }
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Ilustrasi ${m.nama}" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
+}
+
 /* ===================== RENDER ===================== */
 const rupiah = n => "Rp" + n.toLocaleString("id-ID");
 let kondisiAktif = null;
@@ -398,24 +517,28 @@ function setCuaca(kondisi, sub) {
   renderReko();
 }
 
-function kartuPick(m, i) {
-  const urutan = i === 0 ? "Paling pas sekarang" : `Pilihan ${i + 1}`;
-  return `
-    <li class="pick${i === 0 ? " utama" : ""}">
-      <div class="piring" aria-hidden="true">${m.emoji}</div>
-      <span class="urutan">${urutan}</span>
-      <h3>${m.nama}</h3>
-      <p>${m.desc}</p>
-      <span class="harga">${rupiah(m.harga)}</span>
-    </li>`;
-}
-
 function renderReko() {
-  const wadah = document.getElementById("reco");
-  wadah.innerHTML = rekomendasi(kondisiAktif).map(kartuPick).join("");
-  wadah.classList.remove("ganti");
-  void wadah.offsetWidth; // mulai ulang animasi pergantian
-  wadah.classList.add("ganti");
+  const [utama, ...lain] = rekomendasi(kondisiAktif);
+  document.getElementById("utamaInfo").innerHTML = `
+    <div class="label">Paling pas sekarang</div>
+    <h2>${utama.nama}</h2>
+    <p>${utama.desc}</p>
+    <span class="harga-pil">${rupiah(utama.harga)}</span>`;
+  document.getElementById("utamaGambar").innerHTML = `<div class="gambar">${gambarMenu(utama)}</div>`;
+  document.getElementById("teman").innerHTML = lain.map(m => `
+    <article class="teman-kartu anim">
+      <div class="gambar" aria-hidden="true">${gambarMenu(m)}</div>
+      <div>
+        <h3>${m.nama}</h3>
+        <p>${m.desc}</p>
+        <span class="harga">${rupiah(m.harga)}</span>
+      </div>
+    </article>`).join("");
+
+  // mulai ulang animasi pergantian
+  for (const el of [document.getElementById("sorotan"), document.getElementById("teman")]) {
+    el.classList.remove("ganti"); void el.offsetWidth; el.classList.add("ganti");
+  }
 }
 
 function renderFilter() {
@@ -429,12 +552,11 @@ function renderFilter() {
 function renderMenu() {
   const list = MENU.filter(m => filterAktif === "Semua" || m.kategori === filterAktif);
   document.getElementById("menu").innerHTML = list.map(m => `
-    <li class="baris">
-      <span class="emoji" aria-hidden="true">${m.emoji}</span>
-      <div>
-        <div class="nama">${m.nama}${m.andalan ? '<span class="andalan">Andalan kedai</span>' : ""}</div>
-        <div class="desk">${m.desc}</div>
-      </div>
+    <li class="menu-kartu" data-kat="${m.kategori}">
+      <div class="gambar" aria-hidden="true">${gambarMenu(m)}</div>
+      <h3>${m.nama}</h3>
+      <p>${m.desc}</p>
+      ${m.andalan ? '<span class="andalan">Andalan kedai</span><br>' : ""}
       <span class="harga">${rupiah(m.harga)}</span>
     </li>`).join("");
 }

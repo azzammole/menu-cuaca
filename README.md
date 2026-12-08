@@ -8,7 +8,7 @@ Aplikasi web satu file (`public/index.html`) yang menampilkan **3 rekomendasi me
 
 Cukup dobel-klik `public/index.html`, atau buka lewat browser. Tidak perlu instalasi apa pun.
 
-Font (Unbounded dan Plus Jakarta Sans) dimuat dari Google Fonts; kalau offline, halaman otomatis memakai font sistem.
+Font (Young Serif dan Plus Jakarta Sans) dimuat dari Google Fonts; kalau offline, halaman otomatis memakai font sistem.
 
 ## Cara kerja
 
@@ -26,7 +26,8 @@ Font (Unbounded dan Plus Jakarta Sans) dimuat dari Google Fonts; kalau offline, 
 | Teks/ikon tiap cuaca | `const CUACA` |
 | Batas suhu dingin/panas (22 °C / 31 °C, angka perkiraan) | `SUHU_DINGIN`, `SUHU_PANAS` |
 | Lokasi default | `LOKASI_DEFAULT` |
-| Warna langit per cuaca | `body[data-cuaca=...]` di bagian `<style>` |
+| Warna jendela per cuaca | `body[data-cuaca=...]` di bagian `<style>` |
+| Ilustrasi menu | fungsi `gambarMenu()` |
 | Judul besar per cuaca | `judul` di `const CUACA` |
 | Warna & font utama | blok `TOKEN` di awal `<style>` |
 
