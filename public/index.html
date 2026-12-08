@@ -190,6 +190,38 @@
     background: var(--kopi); color: var(--krim); font-size: .72rem; font-weight: 700;
   }
 
+  /* ================= ILUSTRASI HIDUP ================= */
+  svg .uap       { animation: uap 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  svg .es-batu,
+  svg .mengapung { animation: apung 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  svg .aduk      { animation: aduk 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  svg .goyang    { animation: goyang 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  svg .putar     { animation: putar 6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  svg .gelembung { animation: gelembung 4s linear infinite; transform-box: fill-box; }
+  svg .denyut    { animation: denyut 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  svg .tetes     { animation: tetes 1.6s ease-in infinite; transform-box: fill-box; }
+  svg .kilau     { animation: kilau 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  svg .sumpit    { animation: sumpit 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 50%; }
+  svg .leleh     { animation: leleh 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  svg .es-batu, svg .mengapung, svg .aduk, svg .goyang, svg .putar, svg .denyut, svg .tetes, svg .sumpit, svg .leleh {
+    animation-delay: calc(var(--d, 0) * -1s);
+  }
+  @keyframes uap       { 0% { transform: translateY(8px) scaleY(.8); opacity: 0; } 35% { opacity: .9; } 100% { transform: translateY(-18px) scaleY(1.1); opacity: 0; } }
+  @keyframes apung     { from { transform: translateY(-2px) rotate(-4deg); } to { transform: translateY(3px) rotate(4deg); } }
+  @keyframes aduk      { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  @keyframes goyang    { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes putar     { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+  @keyframes gelembung { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-100px); opacity: 0; } }
+  @keyframes denyut    { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+  @keyframes tetes     { 0% { transform: translateY(0); opacity: 0; } 10%, 80% { opacity: 1; } 100% { transform: translateY(48px); opacity: 0; } }
+  @keyframes kilau     { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  @keyframes sumpit    { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(-3deg); } }
+  @keyframes leleh     { from { transform: scale(1, 1); } to { transform: scale(1.14, .8); } }
+
+  /* sentuh/arahkan kursor ke kartu menu: ilustrasinya sedikit terangkat */
+  .menu-kartu .gambar svg, .teman-kartu .gambar svg { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .menu-kartu:hover .gambar svg, .teman-kartu:hover .gambar svg { transform: translateY(-6px) rotate(-3deg) scale(1.04); }
+
   footer { margin: 4rem 0 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--garis); font-size: .85rem; color: var(--kopi-redup); }
   footer a { color: var(--sage-tua); }
 
@@ -201,7 +233,8 @@
     .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .jendela::before, .jendela::after, .ganti .anim { animation: none !important; }
+    .jendela::before, .jendela::after, .ganti .anim, svg * { animation: none !important; }
+    .menu-kartu:hover .gambar svg, .teman-kartu:hover .gambar svg { transform: none; }
     .jendela, .teman-kartu .gambar { transition: none; }
   }
 </style>
@@ -329,14 +362,24 @@ function bayangan(cy = 182, rx = 52) {
 }
 function uap(x = 100, y = 30, warna = "#ffffff") {
   return [-14, 0, 14].map((dx, i) =>
-    `<path d="M${x + dx} ${y + 28} c-8 -8 8 -12 0 -20 c-8 -8 8 -12 0 -20" fill="none" stroke="${warna}" stroke-width="4" stroke-linecap="round" opacity="${i === 1 ? .9 : .6}"/>`).join("");
+    `<path class="uap" style="animation-delay:calc((var(--d, 0) + ${i * 1.05}) * -1s)" d="M${x + dx} ${y + 28} c-8 -8 8 -12 0 -20 c-8 -8 8 -12 0 -20" fill="none" stroke="${warna}" stroke-width="4" stroke-linecap="round" opacity="${i === 1 ? .9 : .6}"/>`).join("");
 }
 function es(x, y, r = 0, s = 20) {
-  return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="5" transform="rotate(${r} ${x + s / 2} ${y + s / 2})" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>`;
+  return `<g class="es-batu" style="animation-delay:calc((var(--d, 0) + ${(x % 7) / 3}) * -1s)"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="5" transform="rotate(${r} ${x + s / 2} ${y + s / 2})" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/></g>`;
 }
 function sedotan(warna = "#e9a3a0") {
-  return `<g transform="rotate(14 118 70)"><rect x="112" y="10" width="11" height="120" rx="5" fill="${warna}"/>
-    <rect x="112" y="22" width="11" height="6" fill="#fff" opacity=".6"/><rect x="112" y="40" width="11" height="6" fill="#fff" opacity=".6"/></g>`;
+  return `<g class="aduk"><g transform="rotate(14 118 70)"><rect x="112" y="10" width="11" height="120" rx="5" fill="${warna}"/>
+    <rect x="112" y="22" width="11" height="6" fill="#fff" opacity=".6"/><rect x="112" y="40" width="11" height="6" fill="#fff" opacity=".6"/></g></g>`;
+}
+
+// Gelembung kecil naik di minuman dingin.
+function gelembung() {
+  return [[86, 168, 0], [104, 172, 1.4], [116, 166, 2.6], [94, 174, 3.4]].map(([x, y, t]) =>
+    `<circle class="gelembung" style="animation-delay:calc((var(--d, 0) + ${t}) * -1s)" cx="${x}" cy="${y}" r="2.5" fill="#ffffff" opacity=".7"/>`).join("");
+}
+// Kilau kecil (bintang empat sudut) untuk makanan yang baru matang.
+function kilau(x, y, t = 0, k = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path class="kilau" style="animation-delay:calc((var(--d, 0) + ${t}) * -1s)" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#ffffff"/></g>`;
 }
 
 // Gelas tinggi untuk minuman dingin. lapisan: [{dari, warna}] dari atas ke bawah.
@@ -349,7 +392,7 @@ function gelasEs(uid, lapisan, isi = "", hiasan = "", warnaSedotan) {
   return `${bayangan()}${warnaSedotan ? sedotan(warnaSedotan) : ""}
     <defs><clipPath id="g${uid}"><path d="${bentuk}"/></clipPath></defs>
     <path d="${bentuk}" fill="#ffffff" fill-opacity=".35"/>
-    <g clip-path="url(#g${uid})">${cair}${isi}</g>
+    <g clip-path="url(#g${uid})">${cair}${isi}${gelembung()}</g>
     <path d="${bentuk}" fill="none" ${GARIS}/>
     <path d="M73 56 L80 162" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
     ${hiasan}`;
@@ -369,14 +412,14 @@ function gambarMenu(m) {
       isi = gelasEs(uid, [{ dari: 64, warna: "#6f4428" }, { dari: 120, warna: "#5a341e" }],
         es(78, 70, 8) + es(102, 76, -14) +
         `<rect x="80" y="128" width="16" height="9" rx="4" fill="#fbf7ef" transform="rotate(-14 88 132)"/><rect x="104" y="146" width="18" height="9" rx="4" fill="#fbf7ef" transform="rotate(10 113 150)"/><rect x="92" y="160" width="14" height="8" rx="4" fill="#fbf7ef"/>`,
-        `<g transform="translate(128 40)"><path d="M-22 0 a22 22 0 0 0 44 0 Z" fill="#7a4d2b"/><path d="M-17 0 a17 17 0 0 0 34 0 Z" fill="#fbf7ef"/></g>`, "#8fa58a");
+        `<g class="goyang"><g transform="translate(128 40)"><path d="M-22 0 a22 22 0 0 0 44 0 Z" fill="#7a4d2b"/><path d="M-17 0 a17 17 0 0 0 34 0 Z" fill="#fbf7ef"/></g></g>`, "#8fa58a");
       break;
     case 8: // Es Teh Lemon Senja
       isi = gelasEs(uid, [{ dari: 64, warna: "#e8a046" }, { dari: 130, warna: "#d47f2c" }],
         es(78, 72, 10) + es(100, 90, -18) +
         `<g transform="translate(96 140)"><circle r="13" fill="#f7dc6f" opacity=".9"/><circle r="9" fill="#fbeaa0"/></g>`,
-        `<g transform="translate(136 46)"><circle r="20" fill="#f4cf3f"/><circle r="16" fill="#fbe78f"/>
-          ${[0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="${(15 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(15 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f4cf3f" stroke-width="2"/>`).join("")}</g>`, "#f2c14e");
+        `<g class="putar"><g transform="translate(136 46)"><circle r="20" fill="#f4cf3f"/><circle r="16" fill="#fbe78f"/>
+          ${[0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="${(15 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(15 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f4cf3f" stroke-width="2"/>`).join("")}</g></g>`, "#f2c14e");
       break;
     case 9: // Matcha Latte Dingin
       isi = gelasEs(uid, [{ dari: 64, warna: "#8fae63" }, { dari: 108, warna: "#b9cf93" }, { dari: 124, warna: "#f4efe0" }],
@@ -392,7 +435,8 @@ function gambarMenu(m) {
         <path d="M58 92 q22 8 40 -4 q18 -10 44 4" fill="none" stroke="#e46f86" stroke-width="5" stroke-linecap="round" opacity=".8"/>
         <rect x="62" y="118" width="16" height="16" rx="3" fill="#2f3b2a"/><rect x="104" y="124" width="14" height="14" rx="3" fill="#2f3b2a"/>
         <ellipse cx="90" cy="130" rx="8" ry="5" fill="#ffffff" opacity=".85"/><ellipse cx="132" cy="120" rx="8" ry="5" fill="#ffffff" opacity=".85"/>
-        <circle cx="100" cy="36" r="8" fill="#d8344f"/><path d="M100 28 q4 -10 12 -12" stroke="#5f7656" stroke-width="3" fill="none"/>`;
+        <g class="goyang"><circle cx="100" cy="36" r="8" fill="#d8344f"/><path d="M100 28 q4 -10 12 -12" stroke="#5f7656" stroke-width="3" fill="none"/></g>
+        ${kilau(64, 58, 0)}${kilau(140, 80, 1.3, .8)}`;
       break;
     case 4: // Cappuccino Kayu Manis
       isi = `${bayangan(178, 70)}
@@ -402,7 +446,7 @@ function gambarMenu(m) {
         <path d="M46 92 L154 92 Q152 156 100 158 Q48 156 46 92 Z" fill="#fbf6ef" ${GARIS}/>
         <ellipse cx="100" cy="92" rx="54" ry="13" fill="#b07a4f"/>
         <ellipse cx="100" cy="92" rx="46" ry="9" fill="#e9d2b6"/>
-        <path d="M100 99 c-14 -8 -14 -18 -4 -18 c3 0 4 3 4 3 c0 0 1 -3 4 -3 c10 0 10 10 -4 18 Z" fill="#fff"/>
+        <path class="denyut" d="M100 99 c-14 -8 -14 -18 -4 -18 c3 0 4 3 4 3 c0 0 1 -3 4 -3 c10 0 10 10 -4 18 Z" fill="#fff"/>
         <g transform="rotate(-12 140 166)"><rect x="112" y="161" width="56" height="9" rx="4" fill="#8a4f2a"/><rect x="112" y="161" width="56" height="3" rx="1.5" fill="#b06c3c"/></g>
         ${uap(100, 20, "#ffffff")}`;
       break;
@@ -425,11 +469,13 @@ function gambarMenu(m) {
         <g clip-path="url(#g${uid})"><rect x="40" y="128" width="120" height="60" fill="#b8652a"/><rect x="40" y="128" width="120" height="6" fill="#d98a45"/></g>
         <path d="M80 82 L120 82 L120 96 Q152 110 150 142 Q148 178 100 178 Q52 178 50 142 Q48 110 80 96 Z" fill="none" ${GARIS}/>
         <rect x="76" y="88" width="48" height="16" rx="5" fill="#a9785a"/>
+        <circle class="tetes" cx="100" cy="78" r="3" fill="#b8652a"/>
+        <circle class="tetes" style="animation-delay:-.8s" cx="100" cy="78" r="2.5" fill="#b8652a"/>
         <path d="M60 30 L140 30 L114 74 L86 74 Z" fill="#fbf6ef" ${GARIS}/>
         <path d="M68 36 L132 36" stroke="#e8d9c6" stroke-width="3"/>
         <path d="M64 128 L68 166" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
-        <g transform="translate(154 168)"><path d="M-22 0 a22 22 0 0 1 44 0 Z" fill="#f08a2e"/><path d="M-17 0 a17 17 0 0 1 34 0 Z" fill="#f9b56b"/>
-          ${[30, 60, 90, 120, 150].map(a => `<line x1="0" y1="0" x2="${(-16 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(-16 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f08a2e" stroke-width="2"/>`).join("")}</g>`;
+        <g class="goyang"><g transform="translate(154 168)"><path d="M-22 0 a22 22 0 0 1 44 0 Z" fill="#f08a2e"/><path d="M-17 0 a17 17 0 0 1 34 0 Z" fill="#f9b56b"/>
+          ${[30, 60, 90, 120, 150].map(a => `<line x1="0" y1="0" x2="${(-16 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(-16 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#f08a2e" stroke-width="2"/>`).join("")}</g></g>`;
       break;
     case 6: // Wedang Uwuh
       isi = `${bayangan(182, 50)}
@@ -437,9 +483,11 @@ function gambarMenu(m) {
         <defs><clipPath id="g${uid}"><path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z"/></clipPath></defs>
         <path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z" fill="#fff" fill-opacity=".4"/>
         <g clip-path="url(#g${uid})"><rect x="50" y="88" width="100" height="100" fill="#b8323a"/><rect x="50" y="88" width="100" height="10" fill="#cf4a4f"/></g>
+        <g class="mengapung">
         <rect x="74" y="92" width="30" height="7" rx="3" transform="rotate(-10 89 95)" fill="#7a3f20"/>
         <rect x="112" y="96" width="14" height="5" rx="2" fill="#8b2d1d"/>
         <g fill="#3b2116"><circle cx="96" cy="112" r="3"/><circle cx="116" cy="120" r="3"/><circle cx="82" cy="128" r="3"/></g>
+        </g>
         <path d="M58 72 L142 72 L140 166 Q139 176 128 176 L72 176 Q61 176 60 166 Z" fill="none" ${GARIS}/>
         <path d="M70 84 L72 160" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
         ${uap(100, 4, "#ffffff")}`;
@@ -449,8 +497,10 @@ function gambarMenu(m) {
         <path d="M140 100 a22 22 0 1 1 0 48" fill="none" stroke="#e8b7a8" stroke-width="11"/>
         <path d="M58 80 L142 80 L140 166 Q139 178 126 178 L74 178 Q61 178 60 166 Z" fill="#e8b7a8" ${GARIS}/>
         <ellipse cx="100" cy="80" rx="42" ry="9" fill="#5b3423"/>
+        <g class="mengapung">
         <rect x="72" y="66" width="18" height="16" rx="5" fill="#fff"/><rect x="88" y="60" width="18" height="16" rx="5" fill="#fbe3e8" transform="rotate(10 97 68)"/>
         <rect x="104" y="68" width="18" height="15" rx="5" fill="#fff" transform="rotate(-8 113 75)"/>
+        </g>
         <path d="M66 96 q6 30 2 60" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>
         ${uap(100, 8, "#ffffff")}`;
       break;
@@ -463,11 +513,12 @@ function gambarMenu(m) {
            <path d="M${x - 20} ${y - 4} q10 -4 16 2 M${x + 2} ${y - 6} q10 -2 14 4" stroke="#b46f1d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join("")}
         <path d="M44 108 q16 -10 30 2 q14 10 28 -2 q14 -10 30 2 q12 8 22 -2" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
         <g fill="#f7d24a">${[[60, 100], [74, 96], [90, 102], [104, 94], [118, 100], [132, 96], [146, 104], [82, 110], [112, 108], [68, 114], [128, 112]].map(([x, y]) =>
-          `<rect x="${x}" y="${y}" width="9" height="3.5" rx="1.5" transform="rotate(${(x * 7) % 50 - 25} ${x} ${y})"/>`).join("")}</g>`;
+          `<rect x="${x}" y="${y}" width="9" height="3.5" rx="1.5" transform="rotate(${(x * 7) % 50 - 25} ${x} ${y})"/>`).join("")}</g>
+        ${kilau(48, 92, 0)}${kilau(152, 96, 1.2, .8)}${kilau(110, 80, 2.1, .7)}`;
       break;
     case 11: // Indomie Rebus Senja
       isi = `${bayangan(182, 66)}
-        <g transform="rotate(-18 120 40)"><rect x="70" y="34" width="110" height="5" rx="2.5" fill="#a9785a"/><rect x="70" y="44" width="110" height="5" rx="2.5" fill="#a9785a"/></g>
+        <g class="sumpit"><g transform="rotate(-18 120 40)"><rect x="70" y="34" width="110" height="5" rx="2.5" fill="#a9785a"/><rect x="70" y="44" width="110" height="5" rx="2.5" fill="#a9785a"/></g></g>
         <path d="M28 100 L172 100 Q168 172 100 176 Q32 172 28 100 Z" fill="#8fa58a" ${GARIS}/>
         <path d="M36 118 Q100 130 164 118" stroke="#fbf6ef" stroke-width="4" fill="none" opacity=".7"/>
         <ellipse cx="100" cy="100" rx="72" ry="18" fill="#e9a04a"/>
@@ -490,13 +541,14 @@ function gambarMenu(m) {
           <path d="M56 136 L56 82 q0 -22 24 -22 q6 -10 24 -10 q18 0 24 10 q24 0 24 22 L152 136 Z" fill="#c27a35"/>
           <path d="M62 132 L62 84 q0 -16 20 -16 q6 -10 22 -10 q16 0 22 10 q20 0 20 16 L146 132 Z" fill="#f3cf92"/>
           <path d="M72 96 l50 22 M82 82 l50 22" stroke="#d99b55" stroke-width="3" opacity=".6"/>
-          <rect x="88" y="70" width="24" height="18" rx="4" fill="#fbe7a6"/>
-        </g>`;
+          <rect class="leleh" x="88" y="70" width="24" height="18" rx="4" fill="#fbe7a6"/>
+        </g>
+        ${kilau(150, 66, .4)}${kilau(48, 112, 1.6, .8)}`;
       break;
     default:
       isi = `<text x="100" y="120" font-size="80" text-anchor="middle">${m.emoji}</text>`;
   }
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="Ilustrasi ${m.nama}" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
+  return `<svg style="--d:${(id * 0.73) % 3}" viewBox="0 0 200 200" role="img" aria-label="Ilustrasi ${m.nama}" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
 }
 
 /* ===================== RENDER ===================== */
