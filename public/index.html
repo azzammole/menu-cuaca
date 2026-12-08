@@ -4,246 +4,316 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kedai Kopi Senja — Menu Sesuai Cuaca</title>
-<meta name="description" content="Rekomendasi menu Kedai Kopi Senja berdasarkan cuaca hari ini.">
+<meta name="description" content="Tiga pilihan menu Kedai Kopi Senja yang paling pas dengan cuaca hari ini.">
+<meta name="theme-color" content="#2b2a6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
+  /* ================= TOKEN ================= */
   :root {
-    --bg: #fbf4ec;
-    --card: #ffffff;
-    --ink: #3a2a22;
-    --muted: #8a7468;
-    --senja-1: #f4a261;
-    --senja-2: #e76f51;
-    --senja-3: #6d3b47;
-    --line: #eadbcd;
-    --radius: 16px;
-    /* warna header, berubah mengikuti cuaca */
-    --hero-1: var(--senja-1);
-    --hero-2: var(--senja-2);
-    --hero-3: var(--senja-3);
+    --kopi: #2a1a14;        /* teks utama */
+    --kopi-redup: #6e5a52;  /* teks sekunder */
+    --lembayung: #5b3d8c;   /* aksen utama: tombol aktif, harga */
+    --jingga: #ff9f43;      /* matahari terbenam: sorotan */
+    --kabut: #f4f1f8;       /* latar halaman */
+    --putih: #ffffff;
+    --garis: #e4dcef;
+
+    --font-judul: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --font-teks: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* langit default = senja, ditimpa per cuaca di bawah */
+    --langit: linear-gradient(170deg, #2b2a6b 0%, #6b3f8f 42%, #e0688a 72%, #ffa04a 100%);
+    --teks-langit: #ffffff;
+    --teks-langit-redup: rgba(255, 255, 255, .86);
+    --kaca: rgba(255, 255, 255, .16);
+    --kaca-garis: rgba(255, 255, 255, .35);
   }
-  body[data-cuaca="panas"]    { --hero-1: #ffb347; --hero-2: #f07b3f; --hero-3: #c2412d; }
-  body[data-cuaca="cerah"]    { --hero-1: #f4a261; --hero-2: #e76f51; --hero-3: #6d3b47; }
-  body[data-cuaca="berawan"]  { --hero-1: #c9b6a8; --hero-2: #9c8494; --hero-3: #5f4b66; }
-  body[data-cuaca="hujan"]    { --hero-1: #7d9bb8; --hero-2: #56708f; --hero-3: #34405a; }
-  body[data-cuaca="badai"]    { --hero-1: #5d6680; --hero-2: #3c4359; --hero-3: #1f2233; }
-  body[data-cuaca="berkabut"] { --hero-1: #b4bdc2; --hero-2: #8a959c; --hero-3: #5d6870; }
-  body[data-cuaca="dingin"]   { --hero-1: #8fbcd9; --hero-2: #5c87ad; --hero-3: #3d5a80; }
 
-  /* ===== Latar halaman per cuaca =====
-     --langit   : warna dasar latar
-     --teks-*   : warna teks yang langsung berada di atas latar (judul, keterangan) */
-  body                        { --langit: linear-gradient(180deg, #fde7cf, #fbf4ec 45%); --teks-latar: var(--ink); --teks-latar-redup: var(--muted); }
-  body[data-cuaca="panas"]    { --langit: linear-gradient(180deg, #ffd59a, #ffe7c2 45%, #fff3e0); }
-  body[data-cuaca="cerah"]    { --langit: linear-gradient(180deg, #bfe0ff, #e3f1ff 45%, #fbf4ec); }
-  body[data-cuaca="berawan"]  { --langit: linear-gradient(180deg, #cfc8d3, #e6e1e6 50%, #efeaea); }
-  body[data-cuaca="hujan"]    { --langit: linear-gradient(180deg, #3a4b62, #4f6380 60%, #56698a); --teks-latar: #f3f6fa; --teks-latar-redup: #e2e8f0; }
-  body[data-cuaca="badai"]    { --langit: linear-gradient(180deg, #161a26, #262c3d 55%, #323a50); --teks-latar: #f3f5f9; --teks-latar-redup: #d9deea; }
-  body[data-cuaca="berkabut"] { --langit: linear-gradient(180deg, #b9c0c4, #d6dadc 50%, #e4e7e8); }
-  body[data-cuaca="dingin"]   { --langit: linear-gradient(180deg, #c4def0, #e3f0f8 50%, #f1f7fb); }
+  body[data-cuaca="panas"] {
+    --langit: linear-gradient(170deg, #ff6a2b 0%, #ff9a3c 45%, #ffcb6b 100%);
+    --teks-langit: #2a1208; --teks-langit-redup: #4a2412;
+    --kaca: rgba(255, 255, 255, .3); --kaca-garis: rgba(80, 30, 0, .25);
+  }
+  body[data-cuaca="cerah"]    { --langit: linear-gradient(170deg, #2b2a6b 0%, #6b3f8f 42%, #e0688a 72%, #ffa04a 100%); }
+  body[data-cuaca="berawan"]  { --langit: linear-gradient(170deg, #4d4766 0%, #7a7290 55%, #a99fb6 100%); }
+  body[data-cuaca="hujan"]    { --langit: linear-gradient(170deg, #1b2740 0%, #2f4466 55%, #4a6286 100%); }
+  body[data-cuaca="badai"]    { --langit: linear-gradient(170deg, #0c0e1c 0%, #1b2034 55%, #2b3250 100%); }
+  body[data-cuaca="berkabut"] { --langit: linear-gradient(170deg, #4f5a61 0%, #7d878d 55%, #aab2b7 100%); }
+  body[data-cuaca="dingin"]   { --langit: linear-gradient(170deg, #22507a 0%, #4f84ae 55%, #9cc4e0 100%); }
 
+  /* ================= DASAR ================= */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-teks);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--kopi);
+    background: var(--kabut);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-judul); font-weight: 700; line-height: 1.15; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--jingga); outline-offset: 3px; border-radius: 6px; }
+  .wadah { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ================= LANGIT (HERO) ================= */
   .langit {
-    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     background: var(--langit);
-    pointer-events: none;
+    color: var(--teks-langit);
+    padding: 1.25rem 0 7.5rem;
   }
+  .langit-atas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .merek { font-family: var(--font-judul); font-weight: 500; font-size: .95rem; letter-spacing: .02em; }
+  .cuaca-kini {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .4rem .9rem .4rem .55rem;
+    border-radius: 999px;
+    background: var(--kaca);
+    border: 1px solid var(--kaca-garis);
+    backdrop-filter: blur(6px);
+    font-size: .9rem;
+  }
+  .cuaca-kini .ikon { font-size: 1.35rem; line-height: 1; }
+  .cuaca-kini strong { font-weight: 700; }
+  .cuaca-kini span { color: var(--teks-langit-redup); }
+
+  .langit h1 {
+    margin-top: clamp(2.5rem, 8vw, 4.5rem);
+    max-width: 14ch;
+    font-size: clamp(2.1rem, 6.4vw, 4.25rem);
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .langit .pengantar {
+    margin: 1rem 0 0;
+    max-width: 46ch;
+    font-size: 1.05rem;
+    color: var(--teks-langit-redup);
+  }
+
+  /* efek cuaca: hanya di langit, supaya daftar menu tetap tenang dan mudah dibaca */
   .langit::before, .langit::after {
-    content: ""; position: absolute; inset: -20%;
-    opacity: 0; transition: opacity .8s ease;
+    content: ""; position: absolute; inset: -20%; z-index: -1;
+    opacity: 0; transition: opacity .8s ease; pointer-events: none;
   }
-
-  /* Panas & cerah: matahari bersinar */
-  body[data-cuaca="panas"] .langit::before,
-  body[data-cuaca="cerah"] .langit::before {
+  body[data-cuaca="cerah"] .langit::before,
+  body[data-cuaca="panas"] .langit::before {
     opacity: 1;
-    background: radial-gradient(circle at 82% 22%, rgba(255, 246, 200, .95) 0 5%, rgba(255, 214, 120, .45) 12%, transparent 32%);
-    animation: sinar 6s ease-in-out infinite alternate;
+    background: radial-gradient(circle at 80% 78%, rgba(255, 236, 170, .95) 0 6%, rgba(255, 190, 110, .45) 13%, transparent 30%);
+    animation: sinar 7s ease-in-out infinite alternate;
   }
-  body[data-cuaca="cerah"] .langit::before { opacity: .7; }
-
-  /* Berawan: awan bergerak pelan */
+  body[data-cuaca="panas"] .langit::before {
+    background: radial-gradient(circle at 82% 26%, rgba(255, 250, 220, .95) 0 6%, rgba(255, 230, 150, .5) 14%, transparent 32%);
+  }
   body[data-cuaca="berawan"] .langit::before {
-    opacity: .9;
+    opacity: .85;
     background:
-      radial-gradient(ellipse 22% 9% at 20% 25%, rgba(255,255,255,.85), transparent 70%),
-      radial-gradient(ellipse 28% 11% at 65% 18%, rgba(255,255,255,.75), transparent 70%),
-      radial-gradient(ellipse 25% 10% at 45% 55%, rgba(255,255,255,.6), transparent 70%),
-      radial-gradient(ellipse 30% 12% at 85% 70%, rgba(255,255,255,.55), transparent 70%);
-    animation: awan 50s linear infinite alternate;
+      radial-gradient(ellipse 22% 10% at 18% 30%, rgba(255,255,255,.55), transparent 70%),
+      radial-gradient(ellipse 30% 12% at 66% 20%, rgba(255,255,255,.45), transparent 70%),
+      radial-gradient(ellipse 26% 11% at 85% 62%, rgba(255,255,255,.4), transparent 70%);
+    animation: awan 45s linear infinite alternate;
   }
-
-  /* Hujan & badai: rintik hujan */
   body[data-cuaca="hujan"] .langit::after,
   body[data-cuaca="badai"] .langit::after {
-    opacity: .55;
-    background-image: repeating-linear-gradient(100deg, rgba(220, 232, 255, .55) 0 1px, transparent 1px 18px);
+    opacity: .5;
+    background-image: repeating-linear-gradient(100deg, rgba(210, 225, 255, .55) 0 1px, transparent 1px 18px);
     background-size: 120px 120px;
     animation: hujan .45s linear infinite;
   }
-  body[data-cuaca="badai"] .langit::after { opacity: .75; animation-duration: .3s; }
-
-  /* Badai: kilat sesekali */
-  body[data-cuaca="badai"] .langit::before {
-    background: #e8eeff;
-    animation: kilat 7s steps(1, end) infinite;
-  }
-
-  /* Berkabut: lapisan kabut melayang */
+  body[data-cuaca="badai"] .langit::after { opacity: .7; animation-duration: .3s; }
+  body[data-cuaca="badai"] .langit::before { background: #e8eeff; animation: kilat 7s steps(1, end) infinite; }
   body[data-cuaca="berkabut"] .langit::before {
-    opacity: .8;
-    background: repeating-linear-gradient(180deg, transparent 0 60px, rgba(255,255,255,.7) 90px, transparent 140px);
-    filter: blur(18px);
-    animation: kabut 25s ease-in-out infinite alternate;
+    opacity: .6;
+    background: repeating-linear-gradient(180deg, transparent 0 50px, rgba(255,255,255,.6) 80px, transparent 130px);
+    filter: blur(16px);
+    animation: kabut 22s ease-in-out infinite alternate;
   }
-
-  /* Dingin: butiran salju turun */
   body[data-cuaca="dingin"] .langit::after {
-    opacity: .9;
+    opacity: .6;
     background-image:
       radial-gradient(circle, rgba(255,255,255,.95) 0 2px, transparent 3px),
-      radial-gradient(circle, rgba(255,255,255,.7) 0 1.5px, transparent 2.5px);
+      radial-gradient(circle, rgba(255,255,255,.65) 0 1.5px, transparent 2.5px);
     background-size: 90px 90px, 55px 55px;
     background-position: 0 0, 25px 35px;
     animation: salju 12s linear infinite;
   }
-
-  @keyframes sinar { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes sinar { from { transform: scale(1); } to { transform: scale(1.07); } }
   @keyframes awan  { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
   @keyframes hujan { to { background-position: -22px 120px; } }
   @keyframes kabut { from { transform: translate(-4%, -2%); } to { transform: translate(4%, 2%); } }
   @keyframes salju { to { background-position: 30px 90px, -20px 145px; } }
-  @keyframes kilat { 0%, 90%, 93%, 100% { opacity: 0; } 91% { opacity: .55; } 94% { opacity: .35; } 95% { opacity: 0; } }
+  @keyframes kilat { 0%, 90%, 93%, 100% { opacity: 0; } 91% { opacity: .5; } 94% { opacity: .3; } 95% { opacity: 0; } }
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: transparent;
-    color: var(--ink);
-    line-height: 1.5;
+  /* ================= PILIHAN HARI INI ================= */
+  .pilihan { margin-top: -5.5rem; position: relative; }
+  .pilihan-judul { font-size: 1rem; font-weight: 500; color: var(--teks-langit); margin-bottom: .9rem; }
+  .picks {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 1rem;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: auto auto;
   }
-  header {
-    background: linear-gradient(160deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3));
-    color: #fff;
-    padding: 48px 20px 72px;
-    text-align: center;
-    transition: background .6s ease;
+  .pick {
+    background: var(--putih);
+    border-radius: 22px;
+    padding: 1.1rem 1.2rem;
+    display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: center;
+    box-shadow: 0 1px 0 var(--garis), 0 14px 32px -18px rgba(43, 26, 80, .45);
   }
-  header h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: .5px; }
-  header p { margin: 6px 0 0; opacity: .9; }
-  main { max-width: 960px; margin: -48px auto 0; padding: 0 16px 48px; }
+  .pick .piring {
+    grid-row: span 4;
+    width: 3.6rem; height: 3.6rem; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 1.9rem;
+    background: var(--kabut);
+  }
+  .pick h3 { font-size: 1.02rem; font-weight: 500; }
+  .pick p { margin: 0; font-size: .9rem; color: var(--kopi-redup); }
+  .pick .harga { font-weight: 700; color: var(--lembayung); }
+  .pick .urutan { font-size: .8rem; color: var(--kopi-redup); }
 
-  .weather-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: 0 8px 24px rgba(58, 42, 34, .08);
-    padding: 20px;
-    display: flex; flex-wrap: wrap; gap: 16px;
-    align-items: center; justify-content: space-between;
+  /* pilihan pertama: paling besar, piringnya memakai warna langit */
+  .pick.utama {
+    grid-row: span 2;
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 1.5rem 1.5rem 1.6rem;
+    gap: .5rem;
   }
-  .weather-now { display: flex; align-items: center; gap: 14px; }
-  .weather-icon { font-size: 2.6rem; }
-  .weather-label { font-weight: 600; font-size: 1.1rem; }
-  .weather-sub { color: var(--muted); font-size: .9rem; }
-  .weather-pick { flex: 1 1 320px; }
+  .pick.utama .piring {
+    grid-row: auto;
+    width: 6.5rem; height: 6.5rem; font-size: 3.6rem;
+    background: var(--langit);
+    margin-bottom: .6rem;
+  }
+  .pick.utama h3 { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; }
+  .pick.utama p { font-size: 1rem; max-width: 38ch; }
+  .pick.utama .harga { font-size: 1.25rem; margin-top: .35rem; }
+  .pick.utama .urutan {
+    justify-self: start;
+    padding: .25rem .7rem; border-radius: 999px;
+    background: #fff0dd; color: #8a4300; font-weight: 700;
+  }
 
-  .manual { display: flex; flex-wrap: wrap; gap: 8px; }
-  .manual button, .btn {
-    font: inherit;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--ink);
-    padding: 8px 12px;
+  /* gerak satu-satunya selain langit: pilihan berganti saat cuaca diganti */
+  .picks.ganti .pick { animation: muncul .45s cubic-bezier(.2, .7, .2, 1) both; }
+  .picks.ganti .pick:nth-child(2) { animation-delay: .07s; }
+  .picks.ganti .pick:nth-child(3) { animation-delay: .14s; }
+  @keyframes muncul { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ================= GANTI CUACA ================= */
+  .bagian { margin-top: 3.25rem; }
+  .bagian h2 { font-size: 1.3rem; }
+  .bagian .ket { margin: .35rem 0 1rem; color: var(--kopi-redup); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip, .tab, .btn-teks {
+    border: 1px solid var(--garis);
+    background: var(--putih);
     border-radius: 999px;
-    cursor: pointer;
-    font-size: .9rem;
+    padding: .5rem .95rem;
+    font-size: .92rem;
+    transition: background-color .15s, border-color .15s, color .15s;
   }
-  .manual button:hover, .btn:hover { border-color: var(--senja-2); }
-  .manual button[aria-pressed="true"] { background: var(--senja-2); color: #fff; border-color: var(--senja-2); }
-  .btn-primary { background: var(--senja-3); color: #fff; border-color: var(--senja-3); }
-  .btn-auto { margin-top: 8px; }
-  button:focus-visible { outline: 3px solid var(--senja-3); outline-offset: 2px; }
+  .chip:hover, .tab:hover { border-color: var(--lembayung); }
+  .chip[aria-pressed="true"], .tab[aria-pressed="true"] {
+    background: var(--lembayung); border-color: var(--lembayung); color: var(--putih);
+  }
+  .btn-teks {
+    margin-top: .85rem; border-color: transparent; background: transparent;
+    color: var(--lembayung); font-weight: 700; padding-inline: .2rem;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
 
-  h2 { margin: 36px 0 6px; font-size: 1.35rem; color: var(--teks-latar); }
-  .section-sub { margin: 0 0 16px; color: var(--teks-latar-redup); }
+  /* ================= MENU LENGKAP ================= */
+  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .daftar {
+    list-style: none; margin: 0; padding: 0;
+    background: var(--putih);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 var(--garis);
+    columns: 2 320px; column-gap: 2.5rem;
+    padding: .5rem 1.5rem;
+  }
+  .baris {
+    break-inside: avoid;
+    display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: start;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--garis);
+  }
+  .baris .emoji { font-size: 1.6rem; line-height: 1.2; }
+  .baris .nama { font-weight: 700; }
+  .baris .desk { font-size: .88rem; color: var(--kopi-redup); }
+  .baris .harga { font-weight: 700; color: var(--lembayung); white-space: nowrap; }
+  .andalan {
+    display: inline-block; margin-left: .4rem; padding: .05rem .5rem;
+    font-size: .72rem; font-weight: 700; vertical-align: 2px;
+    border-radius: 999px; background: #fff0dd; color: #8a4300;
+  }
 
-  .reco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .reco {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 20px;
-    border-top: 5px solid var(--hero-2);
-    box-shadow: 0 4px 14px rgba(58, 42, 34, .06);
-    position: relative;
-  }
-  .rank {
-    position: absolute; top: 14px; right: 16px;
-    font-size: .8rem; color: var(--muted); font-weight: 600;
-  }
-  .reco .emoji { font-size: 2.4rem; }
-  .reco h3 { margin: 8px 0 4px; }
-  .reco .why { font-size: .9rem; color: var(--senja-3); margin-top: 10px; font-style: italic; }
-  .price { font-weight: 700; color: var(--senja-2); }
+  footer { margin: 3.5rem 0 2.5rem; font-size: .85rem; color: var(--kopi-redup); }
+  footer a { color: var(--lembayung); }
 
-  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
-  .item {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex; gap: 12px; align-items: flex-start;
+  /* ================= RESPONSIF ================= */
+  @media (max-width: 720px) {
+    .langit { padding-bottom: 6.5rem; }
+    .picks { grid-template-columns: 1fr; }
+    .pick.utama { grid-row: auto; }
+    .pick.utama .piring { width: 5.5rem; height: 5.5rem; font-size: 3rem; }
+    .daftar { padding: .25rem 1.1rem; }
   }
-  .item .emoji { font-size: 1.6rem; }
-  .item-head { display: flex; justify-content: space-between; gap: 8px; }
-  .item-name { font-weight: 600; }
-  .item-desc { color: var(--muted); font-size: .88rem; }
-  .tag {
-    display: inline-block; font-size: .72rem; padding: 2px 8px; margin-top: 6px;
-    border-radius: 999px; background: #f6e6d8; color: var(--senja-3);
-  }
-  .note { margin-top: 40px; font-size: .82rem; color: var(--teks-latar-redup); text-align: center; }
-  .note a { color: inherit; }
-
   @media (prefers-reduced-motion: reduce) {
-    header { transition: none; }
-    .langit::before, .langit::after { animation: none !important; transition: none; }
+    .langit::before, .langit::after, .picks.ganti .pick { animation: none !important; }
+    .langit::before, .langit::after { transition: none; }
   }
 </style>
 </head>
 <body data-cuaca="cerah">
-<div class="langit" aria-hidden="true"></div>
 
-<header>
-  <h1>☕ Kedai Kopi Senja</h1>
-  <p>Menu yang menyesuaikan cuaca hari ini</p>
-</header>
-
-<main>
-  <section class="weather-card" aria-live="polite">
-    <div class="weather-now">
-      <div class="weather-icon" id="wIcon" aria-hidden="true">⏳</div>
-      <div>
-        <div class="weather-label" id="wLabel">Mengecek cuaca…</div>
-        <div class="weather-sub" id="wSub">Mohon tunggu sebentar</div>
+<header class="langit">
+  <div class="wadah">
+    <div class="langit-atas">
+      <div class="merek">Kedai Kopi Senja</div>
+      <div class="cuaca-kini" aria-live="polite">
+        <span class="ikon" id="wIcon" aria-hidden="true">⏳</span>
+        <strong id="wLabel">Mengecek cuaca</strong>
+        <span id="wSub"></span>
       </div>
     </div>
-    <div class="weather-pick">
-      <div class="weather-sub" style="margin-bottom:6px">Atau pilih cuaca sendiri:</div>
-      <div class="manual" id="manual" role="group" aria-label="Pilih cuaca"></div>
-      <button type="button" class="btn btn-auto" id="btnAuto">📍 Deteksi otomatis lagi</button>
-    </div>
+    <h1 id="judul">Sebentar, kami lihat langit dulu.</h1>
+    <p class="pengantar">Menu kami berubah mengikuti cuaca. Ini tiga yang paling pas untuk sekarang.</p>
+  </div>
+</header>
+
+<main class="wadah">
+  <section class="pilihan" aria-labelledby="h-pilihan">
+    <h2 class="pilihan-judul" id="h-pilihan">Pilihan untuk cuaca ini</h2>
+    <ol class="picks" id="reco" aria-live="polite"></ol>
   </section>
 
-  <h2>3 Rekomendasi untuk Kamu</h2>
-  <p class="section-sub" id="recoSub">Dipilih berdasarkan cuaca saat ini.</p>
-  <div class="reco-grid" id="reco" aria-live="polite"></div>
+  <section class="bagian" aria-labelledby="h-cuaca">
+    <h2 id="h-cuaca">Cuaca di tempatmu beda?</h2>
+    <p class="ket">Pilih cuacanya, rekomendasi langsung menyesuaikan.</p>
+    <div class="chips" id="manual" role="group" aria-label="Pilih cuaca"></div>
+    <button type="button" class="btn-teks" id="btnAuto">📍 Cek cuaca di lokasiku lagi</button>
+  </section>
 
-  <h2>Menu Lengkap</h2>
-  <div class="filter" id="filter" role="group" aria-label="Filter kategori"></div>
-  <div class="menu-list" id="menu"></div>
+  <section class="bagian" aria-labelledby="h-menu">
+    <h2 id="h-menu">Menu lengkap</h2>
+    <p class="ket">Semua bisa dipesan langsung di kasir.</p>
+    <div class="tabs" id="filter" role="group" aria-label="Filter kategori"></div>
+    <ul class="daftar" id="menu"></ul>
+  </section>
 
-  <p class="note">Semua menu dan harga di halaman ini adalah data contoh (dummy).<br>
-  Data cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; jika gagal dimuat, pilih cuaca secara manual.</p>
+  <footer>
+    Menu dan harga di halaman ini masih contoh (dummy).
+    Data cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+  </footer>
 </main>
 
 <script>
@@ -252,7 +322,7 @@
 /* ===================== DATA MENU (DUMMY) ===================== */
 // skor: seberapa cocok menu untuk tiap kondisi cuaca (0–3)
 const MENU = [
-  { id: 1,  nama: "Kopi Susu Senja",       kategori: "Kopi",     harga: 22000, emoji: "🧋", desc: "Espresso, susu segar, gula aren. Menu andalan.",            skor: { panas: 3, cerah: 3, berawan: 2, hujan: 1, badai: 1, berkabut: 1, dingin: 1 } },
+  { id: 1,  nama: "Kopi Susu Senja",       kategori: "Kopi",     harga: 22000, emoji: "🧋", andalan: true, desc: "Espresso, susu segar, dan gula aren.",            skor: { panas: 3, cerah: 3, berawan: 2, hujan: 1, badai: 1, berkabut: 1, dingin: 1 } },
   { id: 2,  nama: "Es Kopi Kelapa",        kategori: "Kopi",     harga: 25000, emoji: "🥥", desc: "Cold brew dengan air kelapa muda, segar banget.",          skor: { panas: 3, cerah: 2, berawan: 1, hujan: 0, badai: 0, berkabut: 0, dingin: 0 } },
   { id: 3,  nama: "Kopi Tubruk Jahe",      kategori: "Kopi",     harga: 18000, emoji: "☕", desc: "Kopi tubruk panas dengan jahe bakar.",                    skor: { panas: 0, cerah: 1, berawan: 2, hujan: 3, badai: 3, berkabut: 2, dingin: 3 } },
   { id: 4,  nama: "Cappuccino Kayu Manis", kategori: "Kopi",     harga: 26000, emoji: "🌰", desc: "Cappuccino hangat dengan taburan kayu manis.",            skor: { panas: 0, cerah: 1, berawan: 3, hujan: 2, badai: 2, berkabut: 3, dingin: 3 } },
@@ -268,13 +338,13 @@ const MENU = [
 ];
 
 const CUACA = {
-  panas:    { icon: "🔥", label: "Panas terik",       alasan: "Lagi panas, yang dingin dan segar paling pas." },
-  cerah:    { icon: "☀️", label: "Cerah",             alasan: "Cuaca cerah, cocok untuk minuman ringan dan segar." },
-  berawan:  { icon: "⛅", label: "Berawan / Mendung", alasan: "Langit mendung, enaknya yang hangat dan santai." },
-  hujan:    { icon: "🌧️", label: "Hujan",             alasan: "Hujan turun, saatnya yang hangat dan mengenyangkan." },
-  badai:    { icon: "⛈️", label: "Badai petir",       alasan: "Lagi badai, mending duduk lama di kedai dengan yang hangat." },
-  berkabut: { icon: "🌫️", label: "Berkabut",          alasan: "Kabut tebal, pas untuk yang hangat dan manis." },
-  dingin:   { icon: "🧣", label: "Dingin / Sejuk",    alasan: "Udara sejuk, cari yang menghangatkan badan." },
+  panas:    { icon: "🔥", label: "Panas terik", judul: "Terik begini, yang dingin dulu.",       alasan: "Lagi panas, yang dingin dan segar paling pas." },
+  cerah:    { icon: "☀️", label: "Cerah", judul: "Langit cerah, pas buat ngopi santai.",             alasan: "Cuaca cerah, cocok untuk minuman ringan dan segar." },
+  berawan:  { icon: "⛅", label: "Berawan / Mendung", judul: "Mendung tipis, cari yang hangat.", alasan: "Langit mendung, enaknya yang hangat dan santai." },
+  hujan:    { icon: "🌧️", label: "Hujan", judul: "Hujan begini, enaknya yang hangat.",             alasan: "Hujan turun, saatnya yang hangat dan mengenyangkan." },
+  badai:    { icon: "⛈️", label: "Badai petir", judul: "Lagi badai, duduk lama di sini saja.",       alasan: "Lagi badai, mending duduk lama di kedai dengan yang hangat." },
+  berkabut: { icon: "🌫️", label: "Berkabut", judul: "Berkabut, yang hangat dan manis dulu.",          alasan: "Kabut tebal, pas untuk yang hangat dan manis." },
+  dingin:   { icon: "🧣", label: "Dingin / Sejuk", judul: "Udara dingin, hangatkan badan dulu.",    alasan: "Udara sejuk, cari yang menghangatkan badan." },
 };
 
 // Batas suhu (°C) — angka perkiraan, sesuaikan dengan lokasi kedai.
@@ -322,29 +392,36 @@ function setCuaca(kondisi, sub) {
   document.getElementById("wIcon").textContent = c.icon;
   document.getElementById("wLabel").textContent = c.label;
   document.getElementById("wSub").textContent = sub;
-  document.getElementById("recoSub").textContent = c.alasan;
+  document.getElementById("judul").textContent = c.judul;
   document.querySelectorAll("#manual button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.k === kondisi)));
   renderReko();
 }
 
-function renderReko() {
-  const label = CUACA[kondisiAktif].label.toLowerCase();
-  document.getElementById("reco").innerHTML = rekomendasi(kondisiAktif).map((m, i) => `
-    <article class="reco">
-      <span class="rank">#${i + 1}</span>
-      <div class="emoji" aria-hidden="true">${m.emoji}</div>
+function kartuPick(m, i) {
+  const urutan = i === 0 ? "Paling pas sekarang" : `Pilihan ${i + 1}`;
+  return `
+    <li class="pick${i === 0 ? " utama" : ""}">
+      <div class="piring" aria-hidden="true">${m.emoji}</div>
+      <span class="urutan">${urutan}</span>
       <h3>${m.nama}</h3>
-      <div class="item-desc">${m.desc}</div>
-      <div class="price" style="margin-top:8px">${rupiah(m.harga)}</div>
-      <div class="why">Cocok untuk cuaca ${label}</div>
-    </article>`).join("");
+      <p>${m.desc}</p>
+      <span class="harga">${rupiah(m.harga)}</span>
+    </li>`;
+}
+
+function renderReko() {
+  const wadah = document.getElementById("reco");
+  wadah.innerHTML = rekomendasi(kondisiAktif).map(kartuPick).join("");
+  wadah.classList.remove("ganti");
+  void wadah.offsetWidth; // mulai ulang animasi pergantian
+  wadah.classList.add("ganti");
 }
 
 function renderFilter() {
   const kategori = ["Semua", ...new Set(MENU.map(m => m.kategori))];
   document.getElementById("filter").innerHTML = kategori.map(k =>
-    `<button type="button" class="btn ${k === filterAktif ? "btn-primary" : ""}" aria-pressed="${k === filterAktif}" data-f="${k}">${k}</button>`).join("");
+    `<button type="button" class="tab" aria-pressed="${k === filterAktif}" data-f="${k}">${k}</button>`).join("");
   document.querySelectorAll("#filter button").forEach(b =>
     b.onclick = () => { filterAktif = b.dataset.f; renderFilter(); renderMenu(); });
 }
@@ -352,26 +429,26 @@ function renderFilter() {
 function renderMenu() {
   const list = MENU.filter(m => filterAktif === "Semua" || m.kategori === filterAktif);
   document.getElementById("menu").innerHTML = list.map(m => `
-    <div class="item">
-      <div class="emoji" aria-hidden="true">${m.emoji}</div>
-      <div style="flex:1">
-        <div class="item-head"><span class="item-name">${m.nama}</span><span class="price">${rupiah(m.harga)}</span></div>
-        <div class="item-desc">${m.desc}</div>
-        <span class="tag">${m.kategori}</span>
+    <li class="baris">
+      <span class="emoji" aria-hidden="true">${m.emoji}</span>
+      <div>
+        <div class="nama">${m.nama}${m.andalan ? '<span class="andalan">Andalan kedai</span>' : ""}</div>
+        <div class="desk">${m.desc}</div>
       </div>
-    </div>`).join("");
+      <span class="harga">${rupiah(m.harga)}</span>
+    </li>`).join("");
 }
 
 function renderManual() {
   document.getElementById("manual").innerHTML = Object.entries(CUACA).map(([k, c]) =>
-    `<button type="button" data-k="${k}" aria-pressed="false">${c.icon} ${c.label}</button>`).join("");
+    `<button type="button" class="chip" data-k="${k}" aria-pressed="false">${c.icon} ${c.label}</button>`).join("");
   document.querySelectorAll("#manual button").forEach(b =>
-    b.onclick = () => setCuaca(b.dataset.k, "Dipilih manual"));
+    b.onclick = () => setCuaca(b.dataset.k, "dipilih manual"));
 }
 
 /* ===================== AMBIL CUACA ===================== */
 // Lokasi cadangan kalau izin lokasi ditolak — ganti dengan koordinat kedai.
-const LOKASI_DEFAULT = { lat: -6.2, lon: 106.82, nama: "Jakarta (lokasi default)" };
+const LOKASI_DEFAULT = { lat: -6.2, lon: 106.82, nama: "Jakarta" };
 
 function ambilLokasi() {
   return new Promise(resolve => {
@@ -386,8 +463,8 @@ function ambilLokasi() {
 
 async function muatCuaca() {
   document.getElementById("wIcon").textContent = "⏳";
-  document.getElementById("wLabel").textContent = "Mengecek cuaca…";
-  document.getElementById("wSub").textContent = "Mohon tunggu sebentar";
+  document.getElementById("wLabel").textContent = "Mengecek cuaca";
+  document.getElementById("wSub").textContent = "";
   try {
     const lok = await ambilLokasi();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lok.lat}&longitude=${lok.lon}&current=temperature_2m,weather_code&timezone=auto`;
@@ -397,10 +474,10 @@ async function muatCuaca() {
     const suhu = data.current?.temperature_2m ?? null;
     const code = data.current?.weather_code ?? 2;
     const kondisi = kondisiDariCuaca(code, suhu);
-    setCuaca(kondisi, `${suhu !== null ? Math.round(suhu) + "°C · " : ""}${lok.nama}`);
+    setCuaca(kondisi, `${suhu !== null ? Math.round(suhu) + "°C di " : "di "}${lok.nama}`);
   } catch (e) {
     console.warn("Gagal memuat cuaca:", e);
-    setCuaca("cerah", "Cuaca tidak bisa dimuat — pilih manual di samping");
+    setCuaca("cerah", "cuaca tidak terbaca, pilih di bawah");
   }
 }
 
